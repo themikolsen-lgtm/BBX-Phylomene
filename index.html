@@ -3936,6 +3936,8 @@ html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfBasis .bz{ font-weight:700 
 html.mt-beta.mt-b2.mt-b3:not(.mf2) body:not(#b3x) #mealForm:has(#mfUq[style*="none"]) #mfUg:not(#z){ text-align:center; margin:-4px 0 0 !important; padding:0 0 var(--sp1) !important; background:#fff !important; font-size:12px !important; font-weight:500 !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfGq #mfQu{ margin:0 !important; padding:0 !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfGq #mfQty{ text-align:right !important; }
+/* plus de « 1 portion » sous les grammes (l’espace sous la quantité est gardé) */
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUg:not(#z){ font-size:0 !important; line-height:0 !important; color:transparent !important; }
 </style>
 <style id="mhSub">.mh-sub{ display:none; }</style>
 <style id="srB2base">#mealSearch .sr-hb,#mealSearch .sr-tabs{ display:none; }</style>
@@ -4162,7 +4164,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 30/11 · 13 h 20</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 30/11 · 13 h 45</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
