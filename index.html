@@ -4162,7 +4162,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 30/11 · 13 h 15</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 30/11 · 13 h 20</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
@@ -4658,8 +4658,8 @@ function fEmo(name,cur){
     const bx=$('mfChips'), ch=bx.children[x]; if(ch){ ['--mc','--mt','--mx','--md'].forEach(v=>$('mealForm').style.setProperty(v,ch.style.getPropertyValue(v))); } if(ch) bx.scrollLeft=ch.offsetLeft-(bx.clientWidth-ch.offsetWidth)/2;
   }
   function qtyStep(dir){
-    const q=num($('mfQty').value)||0;   // de 10 en 10 (arrondi à la dizaine)
-    const v=dir>0?Math.floor(q/10)*10+10:Math.ceil(q/10)*10-10; $('mfQty').value=r1(Math.max(10,v)); fmPrev();
+    const q=num($('mfQty').value)||0, step=q>=100?10:5;
+    $('mfQty').value=r1(Math.max(1,q+dir*step)); fmPrev();
   }
   // ---------- produit inconnu : lecture du tableau nutritionnel par photo (OCR) + codes-barres mémorisés ----------
   // produits par code-barres : base commune à BBX-11WM et BBX-Phylomene (clé partagée, synchronisée) + copie propre à l'appli
