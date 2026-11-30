@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<script>document.documentElement.classList.add('mt-beta');try{localStorage.removeItem('phy-mtheme');if(!localStorage.getItem('phy-mt3def')){localStorage.setItem('phy-mtheme2','beta3');localStorage.setItem('phy-mt3def','1');}var mt2=localStorage.getItem('phy-mtheme2');if(mt2!=='normal')document.documentElement.classList.add('mt-b2');if(mt2!=='normal'&&mt2!=='beta')document.documentElement.classList.add('mt-b3');}catch(e){}</script>
+<script>document.documentElement.classList.add('mt-beta');try{if(localStorage.getItem('phy-mfv2')==='1')document.documentElement.classList.add('mf2');localStorage.removeItem('phy-mtheme');if(!localStorage.getItem('phy-mt3def')){localStorage.setItem('phy-mtheme2','beta3');localStorage.setItem('phy-mt3def','1');}var mt2=localStorage.getItem('phy-mtheme2');if(mt2!=='normal')document.documentElement.classList.add('mt-b2');if(mt2!=='normal'&&mt2!=='beta')document.documentElement.classList.add('mt-b3');}catch(e){}</script>
 
 <script id="bbxSafe">
 /* Sauvegarde automatique : copie des données (bb9*) dans IndexedDB à chaque changement + restauration si le navigateur efface le stockage */
@@ -3765,6 +3765,88 @@ html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfMult button{ flex:1 1 0 !im
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3{ display:flex; justify-content:center; padding-top:clamp(14px,2.6vh,28px); }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta{ height:clamp(40px,5.6vh,54px) !important; padding:0 clamp(20px,3.4vh,32px) !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta::after{ font-size:clamp(13.5px,2vh,17px); }
+
+/* ===== Fiche produit Bêta 2 (réglage, désactivée par défaut) ===== */
+#mealForm .mf2-ic, #mealForm .mf2-per, #mealForm .mf2-ot, #mealForm .mf2-chev, #mealForm .mf2-h{ display:none; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm{ background:#F2F3F6 !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm :is(.mf-name,#mfChips,#mfNsLine,.mf-nsl,#mfCode,.mf-btns){ background:transparent !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf-nameview{ font-size:clamp(19px,2.6vh,23px) !important; font-weight:800 !important; }
+/* code-barres en pastille */
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfCode:not([hidden]):not(:empty){ display:flex !important; align-items:center !important; justify-content:center !important; gap:8px !important; width:max-content !important; max-width:calc(100% - 32px); margin:2px auto 4px !important; padding:6px 14px !important; border-radius:999px !important; background:#E9EBF2 !important; color:#3F4555 !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfCode svg{ display:none !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfCode .mfc-h{ display:flex; align-items:center; gap:6px; font-size:11px !important; font-weight:600 !important; text-transform:uppercase; letter-spacing:.02em; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfCode .mfc-h::before{ content:''; width:18px; height:14px; background:#3F4555; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 5h2v14H3zM7 5h1v14H7zM10 5h2v14h-2zM14 5h1v14h-1zM17 5h1v14h-1zM20 5h1v14h-1z'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 5h2v14H3zM7 5h1v14H7zM10 5h2v14h-2zM14 5h1v14h-1zM17 5h1v14h-1zM20 5h1v14h-1z'/%3E%3C/svg%3E") center/contain no-repeat; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfCode .mfc-n{ font-size:12.5px !important; font-weight:700 !important; letter-spacing:.04em; }
+/* cartes */
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm :is(.fv-nut>.fv-h,#mfPrev,#mfOcrB3,#mf2Hq,#mfBasis,#mfUq,#mfUg,#mf2Hp,#mfMult){ margin-left:14px !important; margin-right:14px !important; background:#fff !important; border-radius:0 !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .fv-nut>.fv-h{ margin-top:12px !important; border-radius:22px 22px 0 0 !important; display:flex !important; flex-direction:row !important; align-items:center !important; justify-content:flex-start !important; gap:10px !important; padding:16px 16px 4px !important; font-size:16px !important; font-weight:800 !important; color:#15171C !important; text-align:left !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .fv-nut>.fv-h #mfOcrCta{ display:none !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-ic{ display:inline-block; flex:none; width:24px; height:24px; -webkit-mask:var(--ic) center/contain no-repeat; mask:var(--ic) center/contain no-repeat; background:#3E3CB8; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-leaf{ --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 4C9 4 4 9.5 4 16c0 1.4.3 2.6.8 3.6C7 14 11 10.5 16 9c-4.3 2.5-7.3 6-8.6 10.6 1 .3 2 .4 3 .4C17 20 20 13 20 4z'/%3E%3C/svg%3E"); background:#3FAE49; width:26px; height:26px; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-scale{ --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18M7 21h10M5 7h14M12 5.5V7'/%3E%3Cpath d='M5 7l-3 7a3.2 3.2 0 0 0 6 0zM19 7l-3 7a3.2 3.2 0 0 0 6 0z'/%3E%3C/svg%3E"); }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-layers{ --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 3l9 5-9 5-9-5z'/%3E%3Cpath d='M3 13l9 5 9-5'/%3E%3C/svg%3E"); width:22px; height:22px; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-per{ display:inline-flex; align-items:center; gap:4px; margin-left:auto; padding:6px 12px; border-radius:999px; background:#EEF0F6; font-size:12.5px; font-weight:700; color:#2B2F3A; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-per::after{ content:''; width:10px; height:10px; background:#2B2F3A; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat; transform:rotate(90deg); }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfPrev{ flex-grow:0 !important; border-radius:0 0 22px 22px !important; padding:6px 10px 16px !important; justify-content:flex-start !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfPrev>.mf-mac{ margin-bottom:0 !important; }
+/* carte Scanner le tableau */
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfOcrB3{ order:10; margin-top:12px !important; padding:0 !important; background:transparent !important; display:block !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta{ width:100% !important; height:auto !important; min-height:clamp(70px,9vh,84px) !important; padding:12px 16px !important; display:flex !important; align-items:center !important; gap:14px !important; border-radius:22px !important; border:1.5px solid #D3D7F4 !important; background:#EEF0FB !important; text-align:left !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta::after{ display:none !important; content:none !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta svg{ display:none !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta::before{ content:''; flex:none; width:38px; height:38px; margin:0 4px; background:#3E3CB8; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 12h8'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 12h8'/%3E%3C/svg%3E") center/contain no-repeat; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-ot{ display:flex !important; flex-direction:column; gap:3px; min-width:0; flex:1 1 auto; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-ot b{ font-size:clamp(16px,2.2vh,18px); font-weight:700; color:#1E2130; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-ot small{ font-size:13px; font-weight:500; color:#5A6070; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-chev{ display:block !important; width:20px; height:20px; background:#3B4160; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat; }
+/* carte Quantité */
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-h{ display:flex !important; align-items:center; gap:10px; font-size:16px; font-weight:800; color:#15171C; padding:16px 16px 6px; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mf2Hq{ order:12; margin-top:12px !important; border-radius:22px 22px 0 0 !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfBasis{ padding-top:4px !important; padding-bottom:4px !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq{ padding:clamp(8px,1.6vh,16px) 16px 0 !important; grid-template-columns:auto 1fr auto !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq>button{ width:clamp(50px,6.4vh,60px) !important; height:clamp(50px,6.4vh,60px) !important; border-radius:50% !important; background:#E6E8FA !important; color:#1E2130 !important; font-size:28px !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq>button:active{ background:#D5D8F3 !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUg{ border-radius:0 0 22px 22px !important; padding:0 0 14px !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm:has(#mfUg[style*="none"]) #mfBasis{ border-radius:0 0 22px 22px !important; padding-bottom:14px !important; }
+/* carte Portion */
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mf2Hp{ order:14; margin-top:12px !important; border-radius:22px 22px 0 0 !important; padding:14px 16px 8px !important; font-size:15px; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm:has(#mfMult[style*="none"]) #mf2Hp{ display:none !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfMult{ border-radius:0 0 22px 22px !important; padding:0 12px 14px !important; gap:8px !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfMult button{ flex:1 1 0 !important; max-width:none !important; height:clamp(38px,5vh,44px) !important; border-radius:999px !important; background:#EEF0F7 !important; color:#2B2F3A !important; font-weight:700 !important; font-size:15px !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfMult button.on{ background:#3E3CB8 !important; color:#fff !important; }
+/* bouton */
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf-btns{ margin-top:auto !important; padding-top:14px !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf-btns #mfOk{ display:flex !important; align-items:center !important; justify-content:center !important; gap:10px !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf-btns #mfOk::before{ content:''; width:20px; height:20px; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat; }
+/* Bêta 2 : ajustements de hauteur (tout tient sans défiler) */
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq{ grid-template-columns:1fr auto 1fr !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq>button:first-child{ justify-self:start; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq>button:last-child{ justify-self:end; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm :is(.fv-nut>.fv-h,#mfOcrB3,#mf2Hq,#mf2Hp){ margin-top:clamp(8px,1.3vh,12px) !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .fv-nut>.fv-h{ padding-top:clamp(10px,1.8vh,16px) !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfPrev{ padding-bottom:clamp(10px,1.8vh,16px) !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta{ min-height:clamp(58px,8vh,80px) !important; padding:8px 16px !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-h{ padding:clamp(10px,1.7vh,16px) 16px clamp(2px,.6vh,6px) !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfBasis{ padding-top:2px !important; padding-bottom:2px !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfBasis .bz{ height:clamp(40px,5.2vh,50px) !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq{ padding-top:clamp(4px,1vh,12px) !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq>button{ width:clamp(46px,6vh,58px) !important; height:clamp(46px,6vh,58px) !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUg{ padding-bottom:clamp(8px,1.4vh,14px) !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfMult{ padding-bottom:clamp(10px,1.6vh,14px) !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf-btns{ padding-top:clamp(10px,1.6vh,16px) !important; padding-bottom:clamp(10px,2vh,22px) !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf-name{ padding-top:clamp(4px,1vh,12px) !important; padding-bottom:0 !important; min-height:0 !important; }
+@media (max-height:760px){
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-ot small{ display:none; }
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta{ min-height:52px !important; }
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta::before{ width:30px; height:30px; }
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mf2Hp{ display:none !important; }
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfMult{ margin-top:8px !important; border-radius:22px !important; padding-top:10px !important; }
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf-mac>span b{ height:46px !important; }
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf-mac{ row-gap:4px !important; }
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .fv-nut>.fv-h{ font-size:15px !important; }
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-h{ font-size:15px; }
+}
+@media (max-width:380px){ html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-per{ font-size:11px; padding:5px 8px; } html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .fv-nut>.fv-h{ gap:8px !important; padding-left:14px !important; padding-right:12px !important; font-size:14.5px !important; } }
 </style>
 <style id="mhSub">.mh-sub{ display:none; }</style>
 <style id="srB2base">#mealSearch .sr-hb,#mealSearch .sr-tabs{ display:none; }</style>
@@ -3916,6 +3998,11 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
       <div class="cm-seg" id="themeSeg" role="group" aria-label="Thème"><button data-u="normal" onclick="BBXMeal.setTheme('normal')">Classique</button><button data-u="beta" onclick="BBXMeal.setTheme('beta')">Bêta</button><button data-u="beta3" onclick="BBXMeal.setTheme('beta3')">Normal</button></div>
       <div class="cm-d" id="themeD"></div></div>
   </div>
+  <div class="cf-sec" style="--c:#A9B0F5"><div class="cf-h"><i>🧾</i>Fiche produit</div>
+    <div class="cm-box"><div class="cm-t">Présentation de la fiche produit</div>
+      <div class="cm-seg" id="mf2Seg" role="group" aria-label="Fiche produit"><button data-u="0" onclick="BBXMeal.setMf2(0)">Normale</button><button data-u="1" onclick="BBXMeal.setMf2(1)">Bêta 2</button></div>
+      <div class="cm-d">Bêta 2 : fiche en cartes séparées (valeurs, scanner, quantité, portion).</div></div>
+  </div>
   <div class="cf-sec" style="--c:#FFD36E"><div class="cf-h"><i>💡</i>Idées</div>
     <div class="cm-box"><div class="cm-t">Version du bouton Idées</div>
       <div class="cm-seg" id="ideasSeg" role="group" aria-label="Version des idées"><button data-u="base" onclick="BBXMeal.setIdeas('base')">Idées</button><button data-u="plus" onclick="BBXMeal.setIdeas('plus')">Idées +</button></div>
@@ -3986,7 +4073,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 30/11 · 11 h 00</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 30/11 · 11 h 40</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
@@ -4035,8 +4122,8 @@ window.BBXBk=(function(){
   <div class="mf-code" id="mfCode" hidden></div>
   <div class="mf-health fv-card" id="mfHealth" hidden></div>
   <section class="fv-card fv-nut">
-  <div class="fv-h">Valeurs nutritionnelles</div>
-  <div class="mf-ctaw" id="mfOcrCtaW"><button type="button" class="mf-ocrcta" id="mfOcrCta" onclick="BBXMeal.ocr()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.5-2.5h7L17 8.5h3V19H4z"/><circle cx="12" cy="13.2" r="3.3"/></svg>Scanner le tableau nutritionnel</button></div>
+  <div class="fv-h"><span class="mf2-ic mf2-leaf" aria-hidden="true"></span>Valeurs nutritionnelles<span class="mf2-per">Pour 100 g</span></div>
+  <div class="mf-ctaw" id="mfOcrCtaW"><button type="button" class="mf-ocrcta" id="mfOcrCta" onclick="BBXMeal.ocr()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.5-2.5h7L17 8.5h3V19H4z"/><circle cx="12" cy="13.2" r="3.3"/></svg>Scanner le tableau nutritionnel<span class="mf2-ot"><b>Scanner le tableau</b><small>Remplir automatiquement</small></span><span class="mf2-chev" aria-hidden="true"></span></button></div>
   <div class="mf-prev" id="mfPrev"></div>
   <div class="mf-sec mf-s">Valeurs pour 100 <span id="mfU">g</span></div>
   <div class="mf-four"><div class="mf-pair">
@@ -4050,12 +4137,12 @@ window.BBXBk=(function(){
   
   </section>
   <section class="fv-card fv-qty">
-  <div class="mf-seg" id="mfBasis" style="margin:6px 0 8px"><div class="bz on" data-b="u" role="button" tabindex="0" onclick="BBXMeal.basis('u',event)"><span id="mfBUt">À l’unité</span></div><div class="bz" data-b="g" role="button" tabindex="0" onclick="BBXMeal.basis('g',event)"><span id="mfBGt">Pour 100 g</span></div></div>
+  <div class="mf2-h" id="mf2Hq"><span class="mf2-ic mf2-scale" aria-hidden="true"></span>Quantité</div><div class="mf-seg" id="mfBasis" style="margin:6px 0 8px"><div class="bz on" data-b="u" role="button" tabindex="0" onclick="BBXMeal.basis('u',event)"><span id="mfBUt">À l’unité</span></div><div class="bz" data-b="g" role="button" tabindex="0" onclick="BBXMeal.basis('g',event)"><span id="mfBGt">Pour 100 g</span></div></div>
   <div class="mf-ue2" id="mfUE2"><span>1 unité =</span><button type="button" onclick="BBXMeal.unitStep(-5)" aria-label="Moins 5">−</button><input id="mfBU" type="text" inputmode="decimal" autocomplete="off" placeholder="?" aria-label="Poids d’une unité" onchange="BBXMeal.unitSave()" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"><i id="mfBUu">g</i><button type="button" onclick="BBXMeal.unitStep(5)" aria-label="Plus 5">+</button></div>
   <div id="mfMicro"></div>
   <div class="mf-qty" id="mfUq" style="display:none"><button type="button" onclick="BBXMeal.uqty(-1)" aria-label="Moins">−</button><div class="mf-in big"><input id="mfUn" type="text" inputmode="decimal" placeholder="1" aria-label="Nombre d’unités"><i id="mfUl">unité</i><input id="mfUgIn" type="text" inputmode="decimal" aria-label="Quantité en grammes"><u id="mfUgU">g</u></div><button type="button" onclick="BBXMeal.uqty(1)" aria-label="Plus">+</button></div>
   <div class="mf-ug" id="mfUg" style="display:none"></div>
-  <div class="mf-mult" id="mfMult"><button type="button" onclick="BBXMeal.uset(1)">×1</button><button type="button" onclick="BBXMeal.uset(2)">×2</button><button type="button" onclick="BBXMeal.uset(3)">×3</button><button type="button" onclick="BBXMeal.uset(4)">×4</button><button type="button" onclick="BBXMeal.uset(5)">×5</button><button type="button" onclick="BBXMeal.uset(6)">×6</button></div>
+  <div class="mf2-h" id="mf2Hp"><span class="mf2-ic mf2-layers" aria-hidden="true"></span>Portion</div><div class="mf-mult" id="mfMult"><button type="button" onclick="BBXMeal.uset(1)">×1</button><button type="button" onclick="BBXMeal.uset(2)">×2</button><button type="button" onclick="BBXMeal.uset(3)">×3</button><button type="button" onclick="BBXMeal.uset(4)">×4</button><button type="button" onclick="BBXMeal.uset(5)">×5</button><button type="button" onclick="BBXMeal.uset(6)">×6</button></div>
   <div class="mf-qty" id="mfGq"><button type="button" onclick="BBXMeal.qty(-1)" aria-label="Moins">−</button><div class="mf-in big"><input id="mfQty" type="text" inputmode="decimal" placeholder="100" aria-label="Quantité"><i id="mfQu">g</i></div><button type="button" onclick="BBXMeal.qty(1)" aria-label="Plus">+</button></div>
   <div class="mf-units" id="mfUnits" style="display:none"></div>
   <div class="mf-seg" id="mfSeg"><button type="button" class="on" onclick="BBXMeal.unit('g')">grammes</button><button type="button" onclick="BBXMeal.unit('ml')">millilitres</button></div><input type="hidden" id="mfUnit" value="g">
@@ -4357,7 +4444,7 @@ function fEmo(name,cur){
   function refresh(){ saveDef(); save(); build(); calc(); renderCfg(); }
   function renderCfg(){
     usdaSeg();
-    themeSeg(); ideasSeg();
+    themeSeg(); ideasSeg(); mf2Seg();
     lensSeg();
     if(window.BBXSync) BBXSync.render();
     ciqSeg();
@@ -4426,11 +4513,11 @@ function fEmo(name,cur){
   function uqty(dir){ const n=num($('mfUn').value)||0, st=(dir>0?n>=1:n>1)?1:0.5; const v=Math.max(0.5,Math.round((n+dir*st)*100)/100); $('mfUn').value=r2(v); $('mfQty').value=r1(v*fm.serving); fmPrev(); }
   document.addEventListener('input',e=>{ const t=e.target; if(!t||!t.dataset||!t.dataset.s||!t.closest||!t.closest('#mfPrev')) return; const v=num(t.value), q=num($('mfQty').value), eff=q>0?q:100; $(t.dataset.s).value=isNaN(v)?'':String(+(v*100/eff).toFixed(2)); fmPrev(); });
   function ocrCta(){ const b=$('mfOcrCtaW'); if(!b) return; b.hidden=false;
-    try{ const c=$('mfOcrCta'), h=document.querySelector('#mealForm .fv-nut>.fv-h'); if(c&&h){ if(document.documentElement.classList.contains('mt-b3')){ const mac=document.querySelector('#mfPrev .mf-mac'); if(mac){ let w=$('mfOcrB3'); if(!w){ w=document.createElement('div'); w.id='mfOcrB3'; } if(w.previousElementSibling!==mac) mac.insertAdjacentElement('afterend',w); if(c.parentElement!==w) w.appendChild(c); } else if(c.parentElement!==h) h.appendChild(c); } else if(c.parentElement!==b) b.appendChild(c); } }catch(e){}   /* Bêta 3 : bouton sur la ligne de « Valeurs nutritionnelles » */
+    try{ const c=$('mfOcrCta'), h=document.querySelector('#mealForm .fv-nut>.fv-h'); if(c&&h){ if(document.documentElement.classList.contains('mt-b3')){ const mac=document.querySelector('#mfPrev .mf-mac'); if(mac){ let w=$('mfOcrB3'); if(!w){ w=document.createElement('div'); w.id='mfOcrB3'; } const anc=document.documentElement.classList.contains('mf2')?$('mfPrev'):mac; if(w.previousElementSibling!==anc) anc.insertAdjacentElement('afterend',w); if(c.parentElement!==w) w.appendChild(c); } else if(c.parentElement!==h) h.appendChild(c); } else if(c.parentElement!==b) b.appendChild(c); } }catch(e){}   /* Bêta 3 : bouton sur la ligne de « Valeurs nutritionnelles » */
     return; const empty=['mfKcal','mfProt','mfFat','mfCarb'].every(id=>!String(($(id)||{}).value||'').trim()||+String($(id).value).replace(',','.')===0); b.hidden=!empty; }
   function fmPrev(){ try{ basisHi(); fmUnitBtn(); }catch(e){} try{ ocrCta(); }catch(e){}
     fmUnitBtn();
-    if(fm.basis==='u'&&fm.serving>0){ const g=num($('mfQty').value); if(document.activeElement===$('mfUn')){ const n=num($('mfUn').value); if(n>=0) $('mfQty').value=r1(n*fm.serving); } else if(g>0) $('mfUn').value=r2(g/fm.serving); if(document.activeElement!==$('mfUgIn')) $('mfUgIn').value=r1(num($('mfQty').value)||0); $('mfUgIn').style.setProperty('width',(Math.max(1,String($('mfUgIn').value).length)+0.5)+'ch','important'); $('mfUgU').textContent=$('mfUnit').value||'g'; $('mfUg').textContent=document.documentElement.classList.contains('mt-b3')?(()=>{ const n=r2(num($('mfUn').value)||0), l=unitLabel(); return String(n).replace('.',',')+' '+(n>1&&!/s$/.test(l)?l+'s':l); })():('= '+r1(num($('mfQty').value)||0)+' '+$('mfUnit').value+' · 1 '+unitLabel()+' ≈ '+r1(fm.serving)+' '+$('mfUnit').value); }
+    if(fm.basis==='u'&&fm.serving>0){ const g=num($('mfQty').value); if(document.activeElement===$('mfUn')){ const n=num($('mfUn').value); if(n>=0) $('mfQty').value=r1(n*fm.serving); } else if(g>0) $('mfUn').value=r2(g/fm.serving); if(document.activeElement!==$('mfUgIn')) $('mfUgIn').value=r1(num($('mfQty').value)||0); $('mfUgIn').style.setProperty('width',(Math.max(1,String($('mfUgIn').value).length)+0.5)+'ch','important'); $('mfUgU').textContent=$('mfUnit').value||'g'; { const nn=num($('mfUn').value); document.querySelectorAll('#mfMult button').forEach((bt,ix)=>bt.classList.toggle('on',Math.abs(nn-(ix+1))<0.001)); } $('mfUg').textContent=document.documentElement.classList.contains('mt-b3')?(()=>{ const n=r2(num($('mfUn').value)||0), l=unitLabel(); return String(n).replace('.',',')+' '+(n>1&&!/s$/.test(l)?l+'s':l); })():('= '+r1(num($('mfQty').value)||0)+' '+$('mfUnit').value+' · 1 '+unitLabel()+' ≈ '+r1(fm.serving)+' '+$('mfUnit').value); }
     const k=num($('mfKcal').value), p=num($('mfProt').value), q=num($('mfQty').value), u=$('mfUnit').value, fa=num($('mfFat').value), ca=num($('mfCarb').value);
     { const eff=q>0?q:100, pv=$('mfPrev'); let mac=pv.querySelector('.mf-mac');
       if(!mac){ const D=[['Calories','mfKcal',0,'kcal','#2E7D1E'],['Protéines','mfProt',1,'g','#0F7C8A'],['Lipides','mfFat',1,'g','#B45F06'],['Glucides','mfCarb',1,'g','#C8102E']];
@@ -4927,6 +5014,8 @@ function fEmo(name,cur){
   function ideaTaste(t){ ideaState.taste=(t==='s'||t==='a')?t:''; renderIdeas(); $('mealIdeas').scrollTop=0; }
   function ideaWant(v,clr){ const n=parseInt(String(v).replace(/[^0-9]/g,''),10); ideaState.want=(n>0&&n<=3000)?n:0; if(clr){ const i=$('idWant'); if(i) i.value=''; } renderIdeas(); }
   const IDPK='phy-ideasplus', ideasPlusOn=()=>{ try{ return localStorage.getItem(IDPK)==='1'; }catch(e){ return false; } };
+  const MF2K='phy-mfv2';
+  function mf2Seg(){ let v='0'; try{ v=localStorage.getItem(MF2K)==='1'?'1':'0'; }catch(e){} document.documentElement.classList.toggle('mf2',v==='1'); document.querySelectorAll('#mf2Seg [data-u]').forEach(b=>{ const o=b.dataset.u===v; b.classList.toggle('on',o); b.setAttribute('aria-pressed',o); }); }
   function ideasSeg(){ const v=ideasPlusOn()?'plus':'base'; document.querySelectorAll('#ideasSeg [data-u]').forEach(b=>{ const o=b.dataset.u===v; b.classList.toggle('on',o); b.setAttribute('aria-pressed',o); }); const d=$('ideasD'); if(d) d.textContent=v==='plus'?'Idées + : un assistant à qui tu demandes des idées de repas, des recettes, des snacks… (connexion au compte nécessaire).':'Idées : la version de base.'; }
 
   /* ===== Idées + : assistant en discussion (Gemini via le serveur) ===== */
@@ -6542,6 +6631,7 @@ function fEmo(name,cur){
     setCiq:v=>{ try{ localStorage.setItem(CIQON,v==='off'?'off':'on'); }catch(e){} ciqSeg(); },
     setUsda:v=>{ try{ localStorage.setItem(USDAON,v==='off'?'off':'on'); }catch(e){} usdaSeg(); },
     chatSend:t=>chatSend(t), chatAdd:(a,b)=>chatAdd(a,b), chatProd:(a,b)=>chatProd(a,b), chatLk:(a,b)=>chatLk(a,b), chatClose:()=>{ $('mealChat').classList.remove('show'); $('mealChatBg').classList.remove('show'); }, chatClear:()=>{ chat.msgs=[]; chatSave(); chatRender(); }, chatGrow:el=>chatGrow(el),
+    setMf2:v=>{ try{ localStorage.setItem(MF2K,v?'1':'0'); }catch(e){} mf2Seg(); },
     setIdeas:v=>{ try{ localStorage.setItem(IDPK,v==='plus'?'1':'0'); }catch(e){} ideasSeg(); },
     setTheme:v=>{ v=(v==='beta'||v==='beta3')?v:'normal'; try{ localStorage.setItem(THEMEKEY,v); }catch(e){} document.documentElement.classList.add('mt-beta'); document.documentElement.classList.toggle('mt-b2',v!=='normal'); document.documentElement.classList.toggle('mt-b3',v==='beta3'); themeSeg(); ideasSeg(); },
     setLens:v=>{ try{ localStorage.setItem(LENSKEY,v==='main'?'main':'auto'); }catch(e){} window.__camAuto=false; lensSeg(); },
