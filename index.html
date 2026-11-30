@@ -3752,6 +3752,12 @@ html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mc-head{ gap:6px !important; 
 @media (min-height:760px){ html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .fv-nut>.fv-h{ font-size:clamp(15px,2.3vh,21px) !important; gap:clamp(10px,1.8vh,18px) !important; }
   html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .fv-h #mfOcrCta{ height:clamp(42px,6vh,58px) !important; padding:0 clamp(22px,3.6vh,34px) !important; border-width:2px !important; }
   html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .fv-h #mfOcrCta::after{ font-size:clamp(14px,2.1vh,18px); } }
+/* Quantité en mode Unité : on affiche les grammes (ex. 140 g) ; − / + = une unité ; dessous « 1 unité » */
+#mealForm #mfUgIn, #mealForm #mfUgU{ display:none; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq #mfUn{ display:none !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq .mf-in{ display:flex !important; align-items:baseline !important; justify-content:center !important; gap:3px !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq #mfUgIn{ display:block !important; width:4ch; min-width:0 !important; font-size:clamp(34px,4.8vh,48px) !important; font-weight:900 !important; text-align:center !important; background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important; margin:0 !important; color:#15171C !important; font-family:inherit !important; outline:none; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq #mfUgU{ display:block !important; text-decoration:none !important; font-size:clamp(20px,2.8vh,26px) !important; font-weight:800 !important; color:#15171C !important; }
 </style>
 <style id="mhSub">.mh-sub{ display:none; }</style>
 <style id="srB2base">#mealSearch .sr-hb,#mealSearch .sr-tabs{ display:none; }</style>
@@ -3973,7 +3979,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 26/11 · 17 h 10</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 30/11 · 10 h 20</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
@@ -4040,7 +4046,7 @@ window.BBXBk=(function(){
   <div class="mf-seg" id="mfBasis" style="margin:6px 0 8px"><div class="bz on" data-b="u" role="button" tabindex="0" onclick="BBXMeal.basis('u',event)"><span id="mfBUt">À l’unité</span></div><div class="bz" data-b="g" role="button" tabindex="0" onclick="BBXMeal.basis('g',event)"><span id="mfBGt">Pour 100 g</span></div></div>
   <div class="mf-ue2" id="mfUE2"><span>1 unité =</span><button type="button" onclick="BBXMeal.unitStep(-5)" aria-label="Moins 5">−</button><input id="mfBU" type="text" inputmode="decimal" autocomplete="off" placeholder="?" aria-label="Poids d’une unité" onchange="BBXMeal.unitSave()" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"><i id="mfBUu">g</i><button type="button" onclick="BBXMeal.unitStep(5)" aria-label="Plus 5">+</button></div>
   <div id="mfMicro"></div>
-  <div class="mf-qty" id="mfUq" style="display:none"><button type="button" onclick="BBXMeal.uqty(-1)" aria-label="Moins">−</button><div class="mf-in big"><input id="mfUn" type="text" inputmode="decimal" placeholder="1" aria-label="Nombre d’unités"><i id="mfUl">unité</i></div><button type="button" onclick="BBXMeal.uqty(1)" aria-label="Plus">+</button></div>
+  <div class="mf-qty" id="mfUq" style="display:none"><button type="button" onclick="BBXMeal.uqty(-1)" aria-label="Moins">−</button><div class="mf-in big"><input id="mfUn" type="text" inputmode="decimal" placeholder="1" aria-label="Nombre d’unités"><i id="mfUl">unité</i><input id="mfUgIn" type="text" inputmode="decimal" aria-label="Quantité en grammes"><u id="mfUgU">g</u></div><button type="button" onclick="BBXMeal.uqty(1)" aria-label="Plus">+</button></div>
   <div class="mf-ug" id="mfUg" style="display:none"></div>
   <div class="mf-mult" id="mfMult"><button type="button" onclick="BBXMeal.uset(2)">×2</button><button type="button" onclick="BBXMeal.uset(3)">×3</button><button type="button" onclick="BBXMeal.uset(4)">×4</button><button type="button" onclick="BBXMeal.uset(5)">×5</button><button type="button" onclick="BBXMeal.uset(6)">×6</button></div>
   <div class="mf-qty" id="mfGq"><button type="button" onclick="BBXMeal.qty(-1)" aria-label="Moins">−</button><div class="mf-in big"><input id="mfQty" type="text" inputmode="decimal" placeholder="100" aria-label="Quantité"><i id="mfQu">g</i></div><button type="button" onclick="BBXMeal.qty(1)" aria-label="Plus">+</button></div>
@@ -4410,14 +4416,14 @@ function fEmo(name,cur){
   }
   function unitStep(dv){ const v=num($('mfBU').value)||fm.serving||0; $('mfBU').value=r1(Math.max(1,Math.round((v+dv)/5)*5||1)); unitSave(); }
   function uset(n){ $('mfUn').value=n; $('mfQty').value=r1(n*fm.serving); fmPrev(); }   // ×2 = 2 unités, ×3 = 3 unités
-  function uqty(dir){ const n=num($('mfUn').value)||0, st=n>=2?1:0.5; const v=Math.max(0.5,Math.round((n+dir*st)*100)/100); $('mfUn').value=r2(v); $('mfQty').value=r1(v*fm.serving); fmPrev(); }
+  function uqty(dir){ const n=num($('mfUn').value)||0, st=(dir>0?n>=1:n>1)?1:0.5; const v=Math.max(0.5,Math.round((n+dir*st)*100)/100); $('mfUn').value=r2(v); $('mfQty').value=r1(v*fm.serving); fmPrev(); }
   document.addEventListener('input',e=>{ const t=e.target; if(!t||!t.dataset||!t.dataset.s||!t.closest||!t.closest('#mfPrev')) return; const v=num(t.value), q=num($('mfQty').value), eff=q>0?q:100; $(t.dataset.s).value=isNaN(v)?'':String(+(v*100/eff).toFixed(2)); fmPrev(); });
   function ocrCta(){ const b=$('mfOcrCtaW'); if(!b) return; b.hidden=false;
     try{ const c=$('mfOcrCta'), h=document.querySelector('#mealForm .fv-nut>.fv-h'); if(c&&h){ if(document.documentElement.classList.contains('mt-b3')){ if(c.parentElement!==h) h.appendChild(c); } else if(c.parentElement!==b) b.appendChild(c); } }catch(e){}   /* Bêta 3 : bouton sur la ligne de « Valeurs nutritionnelles » */
     return; const empty=['mfKcal','mfProt','mfFat','mfCarb'].every(id=>!String(($(id)||{}).value||'').trim()||+String($(id).value).replace(',','.')===0); b.hidden=!empty; }
   function fmPrev(){ try{ basisHi(); fmUnitBtn(); }catch(e){} try{ ocrCta(); }catch(e){}
     fmUnitBtn();
-    if(fm.basis==='u'&&fm.serving>0){ const g=num($('mfQty').value); if(document.activeElement===$('mfUn')){ const n=num($('mfUn').value); if(n>=0) $('mfQty').value=r1(n*fm.serving); } else if(g>0) $('mfUn').value=r2(g/fm.serving); $('mfUg').textContent=document.documentElement.classList.contains('mt-b3')?('soit '+r1(num($('mfQty').value)||0)+' '+$('mfUnit').value):('= '+r1(num($('mfQty').value)||0)+' '+$('mfUnit').value+' · 1 '+unitLabel()+' ≈ '+r1(fm.serving)+' '+$('mfUnit').value); }
+    if(fm.basis==='u'&&fm.serving>0){ const g=num($('mfQty').value); if(document.activeElement===$('mfUn')){ const n=num($('mfUn').value); if(n>=0) $('mfQty').value=r1(n*fm.serving); } else if(g>0) $('mfUn').value=r2(g/fm.serving); if(document.activeElement!==$('mfUgIn')) $('mfUgIn').value=r1(num($('mfQty').value)||0); $('mfUgIn').style.setProperty('width',(Math.max(1,String($('mfUgIn').value).length)+0.5)+'ch','important'); $('mfUgU').textContent=$('mfUnit').value||'g'; $('mfUg').textContent=document.documentElement.classList.contains('mt-b3')?(()=>{ const n=r2(num($('mfUn').value)||0), l=unitLabel(); return String(n).replace('.',',')+' '+(n>1&&!/s$/.test(l)?l+'s':l); })():('= '+r1(num($('mfQty').value)||0)+' '+$('mfUnit').value+' · 1 '+unitLabel()+' ≈ '+r1(fm.serving)+' '+$('mfUnit').value); }
     const k=num($('mfKcal').value), p=num($('mfProt').value), q=num($('mfQty').value), u=$('mfUnit').value, fa=num($('mfFat').value), ca=num($('mfCarb').value);
     { const eff=q>0?q:100, pv=$('mfPrev'); let mac=pv.querySelector('.mf-mac');
       if(!mac){ const D=[['Calories','mfKcal',0,'kcal','#2E7D1E'],['Protéines','mfProt',1,'g','#0F7C8A'],['Lipides','mfFat',1,'g','#B45F06'],['Glucides','mfCarb',1,'g','#C8102E']];
@@ -5401,6 +5407,7 @@ function fEmo(name,cur){
   }
   const manual=()=>{ const c=$('msCode').value.replace(/\D/g,''); if(c.length<6){ st('Code trop court : tape les chiffres sous le code-barres.'); return; } sc.done=false; onCode(c); };
   ['mfKcal','mfProt','mfFat','mfCarb','mfQty','mfUn'].forEach(id=>$(id).addEventListener('input',fmPrev));
+  $('mfUgIn').addEventListener('input',()=>{ const g=num($('mfUgIn').value); if(g>0){ $('mfQty').value=r1(g); if(fm.serving>0) $('mfUn').value=r2(g/fm.serving); } fmPrev(); });
   // clavier : le champ en cours de saisie est remonté dans la partie visible de l'écran (au-dessus du clavier)
   { const touch=(navigator.maxTouchPoints||0)>0;
     const place=el=>{ try{
