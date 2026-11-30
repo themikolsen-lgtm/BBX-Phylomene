@@ -4162,7 +4162,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 30/11 · 12 h 55</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 30/11 · 13 h 05</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
@@ -5602,6 +5602,8 @@ function fEmo(name,cur){
         const vv=window.visualViewport, ih=window.innerHeight; let top=vv?vv.offsetTop:0, vh=vv?vv.height:ih, kb=Math.max(0,ih-vh-top);
         if(kb<60&&touch){ kb=Math.round(ih*0.42); vh=ih-kb; top=0; }   // clavier non signalé par le navigateur : hauteur estimée
         box.style.paddingBottom=kb>=60?(kb+160)+'px':'';
+        if((el.id==='mfUgIn'||el.id==='mfQty')&&document.documentElement.classList.contains('mt-b3')){   /* quantité : on garde les valeurs nutritionnelles en haut, visibles pendant la saisie */
+          const h=document.querySelector('#mealForm .fv-nut>.fv-h'); if(h){ const ht=h.getBoundingClientRect().top, ib=el.getBoundingClientRect().bottom, d=ht-(top+6); if(ib-d<top+vh-8){ box.scrollTop=Math.max(0,box.scrollTop+d); return; } } }
         const r=el.getBoundingClientRect(), want=top+vh*0.36, dy=(r.top+r.height/2)-want;
         if(Math.abs(dy)>6){ const b0=box.scrollTop; box.scrollTop=b0+dy; if(Math.abs(box.scrollTop-b0)<1&&dy>0){ try{ el.scrollIntoView({block:'start'}); box.scrollTop=Math.max(0,box.scrollTop-vh*0.25); }catch(e){} } }
       }catch(e){} };
