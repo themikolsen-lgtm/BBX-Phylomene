@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<script>document.documentElement.classList.add('mt-beta');try{localStorage.removeItem('phy-mfv2');if(localStorage.getItem('phy-kpad')==='1')document.documentElement.classList.add('kpad');localStorage.removeItem('phy-mtheme');if(!localStorage.getItem('phy-mt3def')){localStorage.setItem('phy-mtheme2','beta3');localStorage.setItem('phy-mt3def','1');}var mt2=localStorage.getItem('phy-mtheme2');if(mt2!=='normal')document.documentElement.classList.add('mt-b2');if(mt2!=='normal'&&mt2!=='beta')document.documentElement.classList.add('mt-b3');}catch(e){}</script>
+<script>document.documentElement.classList.add('mt-beta');try{localStorage.removeItem('phy-mfv2');if(localStorage.getItem('phy-kpad')!=='0')document.documentElement.classList.add('kpad');localStorage.removeItem('phy-mtheme');if(!localStorage.getItem('phy-mt3def')){localStorage.setItem('phy-mtheme2','beta3');localStorage.setItem('phy-mt3def','1');}var mt2=localStorage.getItem('phy-mtheme2');if(mt2!=='normal')document.documentElement.classList.add('mt-b2');if(mt2!=='normal'&&mt2!=='beta')document.documentElement.classList.add('mt-b3');}catch(e){}</script>
 
 <script id="bbxSafe">
 /* Sauvegarde automatique : copie des données (bb9*) dans IndexedDB à chaque changement + restauration si le navigateur efface le stockage */
@@ -3895,6 +3895,14 @@ html.kpad.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta:not(#z
 html.kpad.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta::before{ width:clamp(24px,3.2vh,30px) !important; height:clamp(24px,3.2vh,30px) !important; }
 html.kpad.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-mac>span b:not(#z):not(#y){ height:clamp(40px,5.6vh,64px) !important; }
 html.kpad.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-mac>span b input:not(#z){ font-size:clamp(15px,2vh,20px) !important; }
+/* sélecteur Unité / Pour 100 g plus petit sur petit écran */
+@media (max-height:800px), (max-width:370px){
+  html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfBasis:not(#z):not(#y){ --bp:max(16px,calc((100% - 300px) / 2)); width:auto !important; margin-left:0 !important; margin-right:0 !important; padding:0 var(--bp) !important; background:#fff !important; }
+  html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfBasis:not(#z)::before{ inset:0 var(--bp) !important; left:var(--bp) !important; right:var(--bp) !important; }
+  html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfBasis .bz:not(#z):not(#y){ height:clamp(32px,4.2vh,38px) !important; margin:4px !important; font-size:13.5px !important; }
+}
+}
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfBasis .bz .bz-w{ font-style:normal; font-weight:600; opacity:.75; margin-left:3px; white-space:nowrap; }
 </style>
 <style id="mhSub">.mh-sub{ display:none; }</style>
 <style id="srB2base">#mealSearch .sr-hb,#mealSearch .sr-tabs{ display:none; }</style>
@@ -4049,7 +4057,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
   <div class="cf-sec" style="--c:#A9B0F5"><div class="cf-h"><i>🔢</i>Fiche produit</div>
     <div class="cm-box"><div class="cm-t">Clavier intégré</div>
       <div class="cm-seg" id="kpSeg" role="group" aria-label="Clavier intégré"><button data-u="0" onclick="BBXMeal.setKp(0)">Non</button><button data-u="1" onclick="BBXMeal.setKp(1)">Oui</button></div>
-      <div class="cm-d">Oui : dans la fiche produit, un pavé de chiffres (0-9, virgule, effacer) remplace le clavier du téléphone.</div></div>
+      <div class="cm-d">Oui (par défaut) : dans la fiche produit, un pavé de chiffres (0-9, virgule, effacer) remplace le clavier du téléphone.</div></div>
   </div>
   <div class="cf-sec" style="--c:#FFD36E"><div class="cf-h"><i>💡</i>Idées</div>
     <div class="cm-box"><div class="cm-t">Version du bouton Idées</div>
@@ -4121,7 +4129,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 30/11 · 17 h 10</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 30/11 · 17 h 30</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
@@ -4519,7 +4527,7 @@ function fEmo(name,cur){
     if(a&&document.activeElement!==a) a.value=has?r1(fm.serving):'';
     const t=$('mfBUt'), g=$('mfBGt'), b3=document.documentElement.classList.contains('mt-b3'), ae=document.activeElement;
     if(b3){   /* Bêta 3 : le poids se modifie directement dans le bouton */
-      if(t&&!(ae&&ae.closest&&ae.closest('#mfBUt'))) t.innerHTML=has?'Unité':'<input class="mf-bin" data-k="u" type="text" inputmode="decimal" autocomplete="off" aria-label="Poids d’une unité" placeholder="?"> '+u+' • Unité';   /* poids modifiable seulement s’il n’est pas encore connu */
+      if(t&&!(ae&&ae.closest&&ae.closest('#mfBUt'))) t.innerHTML=has?'Unité <i class="bz-w">· '+String(r1(fm.serving)).replace('.',',')+' '+u+'</i>':'<input class="mf-bin" data-k="u" type="text" inputmode="decimal" autocomplete="off" aria-label="Poids d’une unité" placeholder="?"> '+u+' • Unité';   /* poids modifiable seulement s’il n’est pas encore connu */
       if(g) g.textContent='Pour 100 '+u;
     } else { if(t) t.textContent=has?('À l’unité · '+r1(fm.serving)+' '+u):'À l’unité'; if(g) g.textContent='Pour 100 '+u; } const uu=$('mfBUu'); if(uu) uu.textContent=u;
     const row=$('mfUE2'); if(row) row.hidden=!(fm.basis==='u'||!has); }
@@ -5070,7 +5078,7 @@ function fEmo(name,cur){
   const MF2K='phy-mfv2';
   /* ----- clavier intégré (réglage, désactivé par défaut) ----- */
   const KPK='phy-kpad';
-  const kpOn=()=>{ try{ return localStorage.getItem(KPK)==='1'; }catch(e){ return false; } };
+  const kpOn=()=>{ try{ return localStorage.getItem(KPK)!=='0'; }catch(e){ return true; } };   // activé par défaut
   window.__bbxKpOn=kpOn; window.__bbxKpMark=()=>{ try{ kpMark(); }catch(e){} };
   const kpIsNum=i=>i&&i.tagName==='INPUT'&&i.closest&&i.closest('#mealForm')&&(i.dataset.kp||/^(decimal|numeric)$/.test(i.getAttribute('inputmode')||''));
   let kpT=null, kpFresh=true;
@@ -5323,7 +5331,7 @@ function fEmo(name,cur){
       if(pref.info) $('mfInfo').className='mf-info ok';
     }
     { let g=num($('mfQty').value); fm.basis='g';
-      if(hasUnit()){ if(!(g>0)) g=fm.serving; if(mode!=='edit'&&!(memQty(pref.name,pref.unit||((pref.liquid||liquidName(pref.name))?'ml':'g'))>0)) g=fm.serving; $('mfQty').value=r1(g); { const nn=g/fm.serving, whole=Math.abs(nn*4-Math.round(nn*4))<0.02; applyBasis(mode==='edit'&&!whole?'g':'u'); } } else applyBasis('g'); }
+      if(hasUnit()){ if(!(g>0)) g=fm.serving; if(mode!=='edit'&&!(memQty(pref.name,pref.unit||((pref.liquid||liquidName(pref.name))?'ml':'g'))>0)) g=fm.serving; $('mfQty').value=r1(g); applyBasis('u'); } else applyBasis('g'); }
     if(mode!=='edit'){ const cp=portGet($('mfName').value); if(cp){   // la portion personnalisée devient l'unité du produit
       const P0=fm.portions||[], lb=(P0[0]&&P0[0].label)||'portion'; fm.portions=[{label:lb,g:cp.g}].concat(P0.filter(x=>x.label!==lb)); fm.fixed=true; syncPortions();
       fm.cust=false; $('mfQty').value=r1(cp.g); applyBasis('u'); } }
