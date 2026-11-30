@@ -3850,6 +3850,54 @@ html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf-name{ padding-top:clam
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) :is(.mc-ov,#mealForm,#mealSearch,#mealCfg,#mealIdeas){ background:#F9F9FE !important; background-image:none !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealChat{ --b3-bg:#F9F9FE; background:#F9F9FE !important; }
 html.mt-beta.mt-b2.mt-b3:has(#mealView.show), html.mt-beta.mt-b2.mt-b3:has(#mealView.show) body{ background:#F9F9FE !important; }
+/* ===== Bêta 2 : corrections UX/UI ===== */
+/* carte Valeurs : coins arrondis en haut + pastille qui ne déborde plus */
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .fv-nut>.fv-h:not(#z){ border-radius:22px 22px 0 0 !important; padding-right:12px !important; min-width:0; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-per{ flex:0 1 auto !important; min-width:0; overflow:hidden; text-overflow:ellipsis; font-size:12px; padding:5px 10px; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .fv-nut>.fv-h:not(#z){ white-space:nowrap !important; }
+/* carte Scanner : texte toujours aligné à gauche */
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-ot{ align-items:flex-start !important; text-align:left !important; }
+/* carte Quantité : boutons − / + entiers (plus coupés), « 7 g » collé, « 1 datte » dessous */
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq{ padding-bottom:2px !important; align-items:center !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUg:not(#z){ margin-top:0 !important; position:relative; z-index:0; padding-top:2px !important; font-size:12.5px !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq>button{ position:relative; z-index:1; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq .mf-in{ align-items:baseline !important; gap:2px !important; height:auto !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq #mfUgIn{ text-align:right !important; line-height:1.05 !important; height:auto !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq #mfUgU{ line-height:1 !important; }
+/* sélecteur Unité / 100 g quand il termine la carte : marge blanche sous la piste */
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm:has(#mfUg[style*="none"]) #mfBasis:not(#z){ padding-bottom:0 !important; border-bottom:14px solid #fff !important; border-radius:0 0 22px 22px !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfBasis:not(#z){ border-top:2px solid #fff; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .fv-nut>.fv-h:not(#z){ flex-wrap:nowrap !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-per{ flex:none !important; overflow:visible; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta:not(#z){ justify-content:flex-start !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfOcrB3 .mf2-ot{ flex:1 1 0 !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta:not(#z){ gap:0 !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta::before{ margin:0 14px 0 4px !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfOcrB3 .mf2-chev{ margin-left:10px; }
+@media (max-width:380px){
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .fv-nut>.fv-h:not(#z){ font-size:14px !important; gap:7px !important; padding-left:12px !important; padding-right:10px !important; }
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-leaf{ width:22px; height:22px; }
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-per{ font-size:11px; padding:4px 8px; }
+}
+@media (min-width:381px) and (max-width:410px){
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .fv-nut>.fv-h:not(#z){ font-size:15px !important; gap:8px !important; padding-left:14px !important; padding-right:12px !important; }
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-per{ font-size:11.5px; padding:4px 9px; }
+}
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf-btns:not(#z){ padding-bottom:clamp(8px,1.4vh,18px) !important; padding-top:clamp(8px,1.4vh,14px) !important; }
+@media (max-height:720px){
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mf2Hq{ display:none !important; }
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfBasis:not(#z){ margin-top:clamp(8px,1.3vh,12px) !important; border-top:10px solid #fff !important; border-radius:22px 22px 0 0 !important; }
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm:has(#mfUg[style*="none"]) #mfBasis:not(#z){ border-radius:22px !important; }
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf-nameview{ font-size:18px !important; }
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq>button{ width:44px !important; height:44px !important; }
+}
+@media (max-height:680px){
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf-mac>span b{ height:42px !important; }
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta{ min-height:46px !important; padding:4px 14px !important; }
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm :is(.fv-nut>.fv-h,#mfOcrB3,#mf2Hq,#mf2Hp,#mfMult,#mfBasis):not(#z){ margin-top:7px !important; }
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUg:not(#z){ padding-bottom:6px !important; }
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfMult button{ height:36px !important; }
+}
 </style>
 <style id="mhSub">.mh-sub{ display:none; }</style>
 <style id="srB2base">#mealSearch .sr-hb,#mealSearch .sr-tabs{ display:none; }</style>
@@ -4076,7 +4124,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 30/11 · 12 h 00</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 30/11 · 12 h 15</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
@@ -4520,13 +4568,13 @@ function fEmo(name,cur){
     return; const empty=['mfKcal','mfProt','mfFat','mfCarb'].every(id=>!String(($(id)||{}).value||'').trim()||+String($(id).value).replace(',','.')===0); b.hidden=!empty; }
   function fmPrev(){ try{ basisHi(); fmUnitBtn(); }catch(e){} try{ ocrCta(); }catch(e){}
     fmUnitBtn();
-    if(fm.basis==='u'&&fm.serving>0){ const g=num($('mfQty').value); if(document.activeElement===$('mfUn')){ const n=num($('mfUn').value); if(n>=0) $('mfQty').value=r1(n*fm.serving); } else if(g>0) $('mfUn').value=r2(g/fm.serving); if(document.activeElement!==$('mfUgIn')) $('mfUgIn').value=r1(num($('mfQty').value)||0); $('mfUgIn').style.setProperty('width',(Math.max(1,String($('mfUgIn').value).length)+0.5)+'ch','important'); $('mfUgU').textContent=$('mfUnit').value||'g'; { const nn=num($('mfUn').value); document.querySelectorAll('#mfMult button').forEach((bt,ix)=>bt.classList.toggle('on',Math.abs(nn-(ix+1))<0.001)); } $('mfUg').textContent=document.documentElement.classList.contains('mt-b3')?(()=>{ const n=r2(num($('mfUn').value)||0), l=unitLabel(); return String(n).replace('.',',')+' '+(n>1&&!/s$/.test(l)?l+'s':l); })():('= '+r1(num($('mfQty').value)||0)+' '+$('mfUnit').value+' · 1 '+unitLabel()+' ≈ '+r1(fm.serving)+' '+$('mfUnit').value); }
+    if(fm.basis==='u'&&fm.serving>0){ const g=num($('mfQty').value); if(document.activeElement===$('mfUn')){ const n=num($('mfUn').value); if(n>=0) $('mfQty').value=r1(n*fm.serving); } else if(g>0) $('mfUn').value=r2(g/fm.serving); if(document.activeElement!==$('mfUgIn')) $('mfUgIn').value=r1(num($('mfQty').value)||0); $('mfUgIn').style.setProperty('width',(Math.max(1,String($('mfUgIn').value).length)*0.62+0.15)+'em','important'); $('mfUgU').textContent=$('mfUnit').value||'g'; { const nn=num($('mfUn').value); document.querySelectorAll('#mfMult button').forEach((bt,ix)=>bt.classList.toggle('on',Math.abs(nn-(ix+1))<0.001)); } $('mfUg').textContent=document.documentElement.classList.contains('mt-b3')?(()=>{ const n=r2(num($('mfUn').value)||0), l=unitLabel(); return String(n).replace('.',',')+' '+(n>1&&!/s$/.test(l)?l+'s':l); })():('= '+r1(num($('mfQty').value)||0)+' '+$('mfUnit').value+' · 1 '+unitLabel()+' ≈ '+r1(fm.serving)+' '+$('mfUnit').value); }
     const k=num($('mfKcal').value), p=num($('mfProt').value), q=num($('mfQty').value), u=$('mfUnit').value, fa=num($('mfFat').value), ca=num($('mfCarb').value);
     { const eff=q>0?q:100, pv=$('mfPrev'); let mac=pv.querySelector('.mf-mac');
       if(!mac){ const D=[['Calories','mfKcal',0,'kcal','#2E7D1E'],['Protéines','mfProt',1,'g','#0F7C8A'],['Lipides','mfFat',1,'g','#B45F06'],['Glucides','mfCarb',1,'g','#C8102E']];
         pv.innerHTML='<small class="mp-for"></small><div class="mf-micro mf-mac">'+D.map(x=>'<span style="--c:'+x[4]+'"><i>'+x[0]+'</i><b><input type="text" inputmode="decimal" placeholder="0" data-s="'+x[1]+'" data-d="'+x[2]+'"><u>'+x[3]+'</u></b></span>').join('')+'</div>'; mac=pv.querySelector('.mf-mac'); }
       pv.querySelector('.mp-for').textContent='pour '+r1(eff)+' '+u;
-      { const pe=document.querySelector('#mealForm .mf2-per'); if(pe){ if(fm.basis==='u'&&fm.serving>0){ const n=r2(num($('mfUn').value)||eff/fm.serving), l=unitLabel(); pe.textContent=String(n).replace('.',',')+' '+(n>1&&!/s$/.test(l)?l+'s':l)+' · '+String(r1(eff)).replace('.',',')+' '+u; } else pe.textContent='Pour '+String(r1(eff)).replace('.',',')+' '+u; } }
+      { const pe=document.querySelector('#mealForm .mf2-per'); if(pe){ pe.textContent='Pour '+String(r1(eff)).replace('.',',')+' '+u; } }
       mac.querySelectorAll('input').forEach(inp=>{ if(document.activeElement===inp) return; const v=num($(inp.dataset.s).value); inp.value=(isNaN(v)||v<0)?'':String(+(v*eff/100).toFixed(+inp.dataset.d)); });
       { const sp=mac.children, P4=Math.max(0,num($('mfProt').value)||0)*4, F9=Math.max(0,num($('mfFat').value)||0)*9, C4=Math.max(0,num($('mfCarb').value)||0)*4, T=P4+F9+C4;   // anneaux du thème Bêta : part de chaque macro dans les calories
         if(sp.length>=4){ sp[1].style.setProperty('--p',T?Math.round(P4/T*100):0); sp[2].style.setProperty('--p',T?Math.round(F9/T*100):0); sp[3].style.setProperty('--p',T?Math.round(C4/T*100):0); } }
