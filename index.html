@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<script>document.documentElement.classList.add('mt-beta');try{localStorage.removeItem('phy-mfv2');localStorage.removeItem('phy-mtheme');if(!localStorage.getItem('phy-mt3def')){localStorage.setItem('phy-mtheme2','beta3');localStorage.setItem('phy-mt3def','1');}var mt2=localStorage.getItem('phy-mtheme2');if(mt2!=='normal')document.documentElement.classList.add('mt-b2');if(mt2!=='normal'&&mt2!=='beta')document.documentElement.classList.add('mt-b3');}catch(e){}</script>
+<script>document.documentElement.classList.add('mt-beta');try{localStorage.removeItem('phy-mfv2');if(localStorage.getItem('phy-kpad')==='1')document.documentElement.classList.add('kpad');localStorage.removeItem('phy-mtheme');if(!localStorage.getItem('phy-mt3def')){localStorage.setItem('phy-mtheme2','beta3');localStorage.setItem('phy-mt3def','1');}var mt2=localStorage.getItem('phy-mtheme2');if(mt2!=='normal')document.documentElement.classList.add('mt-b2');if(mt2!=='normal'&&mt2!=='beta')document.documentElement.classList.add('mt-b3');}catch(e){}</script>
 
 <script id="bbxSafe">
 /* Sauvegarde automatique : copie des données (bb9*) dans IndexedDB à chaque changement + restauration si le navigateur efface le stockage */
@@ -3843,15 +3843,41 @@ html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3 .mf2-chev{ width:17px
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfPrev:not(#z){ flex-grow:1 !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-name:not(#z){ flex-grow:1 !important; display:flex !important; flex-direction:column !important; justify-content:center !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3:not(#z){ padding-bottom:clamp(10px,2vh,22px) !important; }
-/* Clavier intégré de la fiche produit */
+/* Clavier intégré de la fiche produit : pavé dans la page, au-dessus du bouton Ajouter */
 #mfPad{ display:none; }
-#mealForm #mfPad.show{ display:grid; position:fixed; left:0; right:0; bottom:0; z-index:60; grid-template-columns:repeat(3,1fr); gap:8px; padding:10px 8px calc(10px + env(safe-area-inset-bottom)); background:#D5D8DF; border-radius:22px 22px 0 0; box-shadow:0 -8px 24px rgba(20,24,40,.12); }
-html.mt-beta body:not(#b3x) #mealForm #mfPad button:not(#z){ height:52px !important; border:0 !important; border-radius:12px !important; background:#fff !important; color:#15171C !important; font-family:inherit !important; font-size:26px !important; font-weight:500 !important; line-height:1 !important; padding:0 !important; box-shadow:0 1px 0 rgba(0,0,0,.18); -webkit-tap-highlight-color:transparent; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
-html.mt-beta body:not(#b3x) #mealForm #mfPad button:is([data-k=","],[data-k="del"]):not(#z){ font-size:28px !important; background:transparent !important; box-shadow:none; font-size:26px; }
-html.mt-beta body:not(#b3x) #mealForm #mfPad button.hit:not(#z){ background:#AEB4C2 !important; }
-html.mt-beta body:not(#b3x) #mealForm #mfPad button.hit:is([data-k=","],[data-k="del"]):not(#z){ background:rgba(0,0,0,.12) !important; }
-html.mt-beta body:not(#b3x) #mealForm.kp:not(#z){ padding-bottom:calc(270px + env(safe-area-inset-bottom)) !important; }
-html.mt-beta body:not(#b3x) #mealForm #mfPad button:not(.hit):not([data-k=","]):not([data-k="del"]):is(:hover,:focus,:active):not(#z){ background:#fff !important; }
+html.kpad body:not(#b3x) #mealForm #mfPad:not(#z){ display:grid; order:15; grid-template-columns:repeat(3,1fr); gap:clamp(6px,.9vh,8px); margin:0; padding:clamp(6px,1.2vh,12px) 16px 0; background:#fff; }
+html.mt-beta body:not(#b3x) #mealForm #mfPad button:not(#z){ height:clamp(38px,5vh,48px) !important; border:0 !important; border-radius:14px !important; background:#F2F3F8 !important; color:#15171C !important; font-family:'Outfit',inherit !important; font-size:clamp(21px,2.8vh,25px) !important; font-weight:700 !important; line-height:1 !important; padding:0 !important; box-shadow:none !important; display:flex !important; align-items:center; justify-content:center; -webkit-tap-highlight-color:transparent; touch-action:manipulation; user-select:none; -webkit-user-select:none; transition:transform .08s, background .12s; }
+html.mt-beta body:not(#b3x) #mealForm #mfPad button:is([data-k=","],[data-k="del"]):not(#z){ background:#E6E8FA !important; color:#3E3CB8 !important; }
+html.mt-beta body:not(#b3x) #mealForm #mfPad button[data-k="del"]:not(#z){ font-size:0 !important; }
+html.mt-beta body:not(#b3x) #mealForm #mfPad button[data-k="del"]::before{ content:''; width:26px; height:20px; background:#3E3CB8; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 20' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M8 2h15a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8l-7-8z'/%3E%3Cpath d='M12 7l6 6M18 7l-6 6'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 20' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M8 2h15a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8l-7-8z'/%3E%3Cpath d='M12 7l6 6M18 7l-6 6'/%3E%3C/svg%3E") center/contain no-repeat; }
+html.mt-beta body:not(#b3x) #mealForm #mfPad button.hit:not(#z){ background:#DCDFEA !important; transform:scale(.96); }
+html.mt-beta body:not(#b3x) #mealForm #mfPad button.hit:is([data-k=","],[data-k="del"]):not(#z){ background:#D3D6F5 !important; }
+/* champ en cours de saisie : soulignement violet */
+html.kpad body:not(#b3x) #mealForm .kp-tgt:not(#z){ box-shadow:inset 0 -3px 0 #3E3CB8 !important; }
+html.kpad body:not(#b3x) #mealForm .mf-mac .kp-tgt:not(#z){ box-shadow:none !important; text-decoration:underline 3px #3E3CB8; text-underline-offset:5px; }
+/* avec le pavé, la fiche se resserre */
+html.kpad.mt-b3 body:not(#b3x) #mealForm :is(.mf-name,#mfPrev):not(#z){ flex-grow:0 !important; }
+html.kpad.mt-b3 body:not(#b3x) #mealForm .mf-btns:not(#z){ padding-top:clamp(10px,1.6vh,16px) !important; }
+
+/* pavé actif : fiche compacte (×1…×5 et sous-titre du scanner masqués) */
+html.kpad.mt-b3 body:not(#b3x) #mealForm #mfMult:not(#z){ display:none !important; }
+html.kpad.mt-b3 body:not(#b3x) #mealForm #mfOcrB3 .mf2-ot small{ display:none !important; }
+html.kpad.mt-b3 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta:not(#z){ min-height:clamp(44px,5.6vh,54px) !important; }
+html.kpad.mt-b3 body:not(#b3x) #mealForm #mfOcrB3:not(#z){ padding-bottom:clamp(8px,1.4vh,14px) !important; }
+html.kpad.mt-b3 body:not(#b3x) #mealForm #mfUg:not(#z){ padding-bottom:0 !important; }
+html.mt-beta body:not(#b3x) #mealForm #mfPad button:not(.hit):is(:hover,:focus,:active):not(#z){ background:#F2F3F8 !important; }
+html.mt-beta body:not(#b3x) #mealForm #mfPad button:not(.hit):is([data-k=","],[data-k="del"]):is(:hover,:focus,:active):not(#z){ background:#E6E8FA !important; }
+html.kpad.mt-b3 body:not(#b3x) #mealForm #mfOcrB3:not(#z){ padding-top:clamp(6px,1vh,10px) !important; padding-bottom:clamp(6px,1vh,10px) !important; }
+html.kpad.mt-b3 body:not(#b3x) #mealForm #mfPrev:not(#z){ padding-bottom:0 !important; }
+html.kpad.mt-b3 body:not(#b3x) #mealForm #mfUq:not(#z), html.kpad.mt-b3 body:not(#b3x) #mealForm #mfGq:not(#z){ padding-top:clamp(4px,.8vh,8px) !important; }
+html.kpad.mt-b3 body:not(#b3x) #mealForm .mf-name:not(#z){ padding-bottom:0 !important; }
+@media (max-height:760px){
+  html.kpad.mt-b3 body:not(#b3x) #mealForm #mfPad button:not(#z){ height:36px !important; font-size:20px !important; }
+  html.kpad.mt-b3 body:not(#b3x) #mealForm .mf-mac>span b:not(#z){ height:44px !important; }
+  html.kpad.mt-b3 body:not(#b3x) #mealForm .mf-btns:not(#z){ padding-top:8px !important; padding-bottom:8px !important; }
+  html.kpad.mt-b3 body:not(#b3x) #mealForm .mf-btns #mfOk:not(#z){ height:48px !important; }
+  html.kpad.mt-b3 body:not(#b3x) #mealForm #mfUq>button:not(#z), html.kpad.mt-b3 body:not(#b3x) #mealForm #mfGq>button:not(#z){ height:44px !important; }
+}
 </style>
 <style id="mhSub">.mh-sub{ display:none; }</style>
 <style id="srB2base">#mealSearch .sr-hb,#mealSearch .sr-tabs{ display:none; }</style>
@@ -4078,7 +4104,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 30/11 · 16 h 20</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 30/11 · 16 h 35</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
@@ -4525,6 +4551,7 @@ function fEmo(name,cur){
   function fmPrev(){ try{ basisHi(); fmUnitBtn(); }catch(e){} try{ ocrCta(); }catch(e){}
     fmUnitBtn();
     if(fm.basis==='u'&&fm.serving>0){ const g=num($('mfQty').value); if(document.activeElement===$('mfUn')){ const n=num($('mfUn').value); if(n>=0) $('mfQty').value=r1(n*fm.serving); } else if(g>0) $('mfUn').value=r2(g/fm.serving); if(document.activeElement!==$('mfUgIn')) $('mfUgIn').value=r1(num($('mfQty').value)||0); $('mfUgIn').style.setProperty('width',(Math.max(1,String($('mfUgIn').value).length)*0.62+0.15)+'em','important'); $('mfUgU').textContent=$('mfUnit').value||'g'; { const nn=num($('mfUn').value); document.querySelectorAll('#mfMult button').forEach((bt,ix)=>bt.classList.toggle('on',Math.abs(nn-(ix+1))<0.001)); } $('mfUg').textContent=document.documentElement.classList.contains('mt-b3')?(()=>{ const n=r2(num($('mfUn').value)||0), l=unitLabel(); return String(n).replace('.',',')+' '+(n>1&&!/s$/.test(l)?l+'s':l); })():('= '+r1(num($('mfQty').value)||0)+' '+$('mfUnit').value+' · 1 '+unitLabel()+' ≈ '+r1(fm.serving)+' '+$('mfUnit').value); }
+    if(window.__bbxKpMark) window.__bbxKpMark();
     if(document.documentElement.classList.contains('mt-b3')) try{ const qi=$('mfQty'); qi.style.setProperty('width',(Math.max(1,String(qi.value||qi.placeholder||'').length)*0.62+0.15)+'em','important'); }catch(e){}
     const k=num($('mfKcal').value), p=num($('mfProt').value), q=num($('mfQty').value), u=$('mfUnit').value, fa=num($('mfFat').value), ca=num($('mfCarb').value);
     { const eff=q>0?q:100, pv=$('mfPrev'); let mac=pv.querySelector('.mf-mac');
@@ -5027,25 +5054,25 @@ function fEmo(name,cur){
   /* ----- clavier intégré (réglage, désactivé par défaut) ----- */
   const KPK='phy-kpad';
   const kpOn=()=>{ try{ return localStorage.getItem(KPK)==='1'; }catch(e){ return false; } };
-  window.__bbxKpOn=kpOn;
+  window.__bbxKpOn=kpOn; window.__bbxKpMark=()=>{ try{ kpMark(); }catch(e){} };
   const kpIsNum=i=>i&&i.tagName==='INPUT'&&i.closest&&i.closest('#mealForm')&&(i.dataset.kp||/^(decimal|numeric)$/.test(i.getAttribute('inputmode')||''));
-  let kpT=null;
-  function kpApply(){ const on=kpOn(); document.querySelectorAll('#mealForm input').forEach(i=>{ const im=i.getAttribute('inputmode'); if(on){ if(im==='decimal'||im==='numeric'){ i.dataset.kp=im; i.setAttribute('inputmode','none'); } } else if(i.dataset.kp){ i.setAttribute('inputmode',i.dataset.kp); delete i.dataset.kp; } }); if(!on) kpHide(); }
+  let kpT=null, kpFresh=true;
+  function kpApply(){ const on=kpOn(); document.documentElement.classList.toggle('kpad',on); document.querySelectorAll('#mealForm input').forEach(i=>{ const im=i.getAttribute('inputmode'); if(on){ if(im==='decimal'||im==='numeric'){ i.dataset.kp=im; i.setAttribute('inputmode','none'); } } else if(i.dataset.kp){ i.setAttribute('inputmode',i.dataset.kp); delete i.dataset.kp; } }); kpMark(); }
   function kpSeg(){ const v=kpOn()?'1':'0'; document.querySelectorAll('#kpSeg [data-u]').forEach(b=>{ const o=b.dataset.u===v; b.classList.toggle('on',o); b.setAttribute('aria-pressed',o); }); kpApply(); }
-  function kpHide(){ const P=$('mfPad'); if(P) P.classList.remove('show'); const F=$('mealForm'); if(F) F.classList.remove('kp'); kpT=null; }
-  function kpShow(t){ kpT=t; t.dataset.kpFresh='1'; const P=$('mfPad'), F=$('mealForm'); P.classList.add('show'); F.classList.add('kp');
-    const place=()=>{ if(kpT!==t) return; const ph=P.getBoundingClientRect().top, fr=F.getBoundingClientRect().top, h=document.querySelector('#mealForm .fv-nut>.fv-h');
-      if(h&&(t.id==='mfUgIn'||t.id==='mfQty')){ const d=h.getBoundingClientRect().top-(fr+6); if(t.getBoundingClientRect().bottom-d<ph-10){ F.scrollTop=Math.max(0,F.scrollTop+d); return; } }
-      const r=t.getBoundingClientRect(), want=fr+(ph-fr)*0.4, dy=(r.top+r.height/2)-want; if(r.bottom>ph-10||r.top<fr+10) F.scrollTop=Math.max(0,F.scrollTop+dy); };
-    place(); setTimeout(place,60); setTimeout(place,250); }
-  document.addEventListener('focusin',e=>{ const t=e.target; if(!kpOn()||!kpIsNum(t)) return; if(t.getAttribute('inputmode')!=='none'){ t.dataset.kp=t.getAttribute('inputmode'); t.setAttribute('inputmode','none'); } kpShow(t); },true);
-  document.addEventListener('focusout',e=>{ if(!kpT) return; setTimeout(()=>{ const a=document.activeElement; if(!(kpOn()&&kpIsNum(a))) kpHide(); },60); },true);
+  function kpHide(){}
+  /* cible : le champ touché en dernier, sinon la quantité (grammes) */
+  const kpVis=e=>e&&e.offsetParent!==null&&e.getClientRects().length>0;
+  function kpTarget(){ if(kpT&&kpVis(kpT)&&document.getElementById('mealForm').contains(kpT)) return kpT; const q=fm.basis==='u'&&kpVis($('mfUgIn'))?$('mfUgIn'):$('mfQty'); return kpVis(q)?q:null; }
+  function kpMark(){ document.querySelectorAll('#mealForm .kp-tgt').forEach(e=>e.classList.remove('kp-tgt')); if(!kpOn()) return; const t=kpTarget(); if(t) t.classList.add('kp-tgt'); }
+  document.addEventListener('focusin',e=>{ const t=e.target; if(!kpOn()||!kpIsNum(t)) return; if(t.getAttribute('inputmode')!=='none'){ t.dataset.kp=t.getAttribute('inputmode'); t.setAttribute('inputmode','none'); } if(kpT!==t) kpFresh=true; kpT=t; kpMark(); },true);
+  /* nouvelle fiche ouverte : on repart sur la quantité */
+  (function(){ const F=$('mealForm'); if(!F) return; let was=F.classList.contains('show'); new MutationObserver(()=>{ const now=F.classList.contains('show'); if(now&&!was){ kpT=null; kpFresh=true; setTimeout(kpApply,30); } was=now; }).observe(F,{attributes:true,attributeFilter:['class']}); })();
   (function(){ const P=$('mfPad'); if(!P) return;
-    P.addEventListener('pointerdown',e=>{ e.preventDefault(); const b=e.target.closest('button[data-k]'); const t=kpT; if(!b||!t) return; const k=b.dataset.k; let v=String(t.value||''); const fresh=t.dataset.kpFresh==='1'; delete t.dataset.kpFresh;
+    P.addEventListener('pointerdown',e=>{ e.preventDefault(); const b=e.target.closest('button[data-k]'); const t=kpTarget(); if(!b||!t) return; if(kpT!==t){ kpT=t; kpFresh=true; } const k=b.dataset.k; let v=String(t.value||''); const fresh=kpFresh; kpFresh=false;
       if(k==='del') v=fresh?'':v.slice(0,-1);
       else if(k===','){ if(fresh) v='0,'; else if(!/[.,]/.test(v)) v=(v||'0')+','; }
       else { v=fresh?k:(v==='0'?k:v+k); if(v.replace(/[^0-9]/g,'').length>6) return; }
-      t.value=v; t.dispatchEvent(new Event('input',{bubbles:true})); b.classList.add('hit'); setTimeout(()=>b.classList.remove('hit'),120); });
+      t.value=v; t.dispatchEvent(new Event('input',{bubbles:true})); kpMark(); b.classList.add('hit'); setTimeout(()=>b.classList.remove('hit'),120); });
     P.addEventListener('mousedown',e=>e.preventDefault()); })();
 
   function mf2Seg(){ let v='0'; document.documentElement.classList.toggle('mf2',v==='1'); document.querySelectorAll('#mf2Seg [data-u]').forEach(b=>{ const o=b.dataset.u===v; b.classList.toggle('on',o); b.setAttribute('aria-pressed',o); }); }
