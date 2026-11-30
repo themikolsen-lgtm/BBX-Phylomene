@@ -2927,7 +2927,7 @@ html.mt-beta #mealForm .mf-qty .mf-in.big input{ text-align:center; }
 html.mt-beta #mealForm #mfUl{ display:none!important; }
 html.mt-beta #mealForm #mfMult{ justify-content:center; gap:10px; }
 html.mt-beta #mealForm #mfMult button{ flex:0 0 auto!important; min-width:74px; }
-html.mt-beta #mealForm #mfMult button:nth-child(n+5){ display:none; }
+html.mt-beta #mealForm #mfMult button:nth-child(n+6){ display:none; }
 /* bas : seulement le bouton vert */
 html.mt-beta #mealForm .mf-btns .mc-big:not(#mfOk){ display:none!important; }
 html.mt-beta #mealForm .mf-btns #mfOk{ flex:0 1 340px!important; height:58px!important; font-size:20px!important; }
@@ -3758,6 +3758,9 @@ html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq #mfUn{ display:none !imp
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq .mf-in{ display:flex !important; align-items:baseline !important; justify-content:center !important; gap:3px !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq #mfUgIn{ display:block !important; width:4ch; min-width:0 !important; font-size:clamp(34px,4.8vh,48px) !important; font-weight:900 !important; text-align:center !important; background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important; margin:0 !important; color:#15171C !important; font-family:inherit !important; outline:none; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq #mfUgU{ display:block !important; text-decoration:none !important; font-size:clamp(20px,2.8vh,26px) !important; font-weight:800 !important; color:#15171C !important; }
+/* ×1 … ×5 : 5 boutons qui tiennent sur toutes les largeurs */
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfMult{ gap:clamp(6px,2vw,10px) !important; padding-left:16px !important; padding-right:16px !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfMult button{ flex:1 1 0 !important; max-width:66px !important; min-width:0 !important; }
 </style>
 <style id="mhSub">.mh-sub{ display:none; }</style>
 <style id="srB2base">#mealSearch .sr-hb,#mealSearch .sr-tabs{ display:none; }</style>
@@ -3979,7 +3982,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 30/11 · 10 h 20</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 30/11 · 10 h 30</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
@@ -4048,7 +4051,7 @@ window.BBXBk=(function(){
   <div id="mfMicro"></div>
   <div class="mf-qty" id="mfUq" style="display:none"><button type="button" onclick="BBXMeal.uqty(-1)" aria-label="Moins">−</button><div class="mf-in big"><input id="mfUn" type="text" inputmode="decimal" placeholder="1" aria-label="Nombre d’unités"><i id="mfUl">unité</i><input id="mfUgIn" type="text" inputmode="decimal" aria-label="Quantité en grammes"><u id="mfUgU">g</u></div><button type="button" onclick="BBXMeal.uqty(1)" aria-label="Plus">+</button></div>
   <div class="mf-ug" id="mfUg" style="display:none"></div>
-  <div class="mf-mult" id="mfMult"><button type="button" onclick="BBXMeal.uset(2)">×2</button><button type="button" onclick="BBXMeal.uset(3)">×3</button><button type="button" onclick="BBXMeal.uset(4)">×4</button><button type="button" onclick="BBXMeal.uset(5)">×5</button><button type="button" onclick="BBXMeal.uset(6)">×6</button></div>
+  <div class="mf-mult" id="mfMult"><button type="button" onclick="BBXMeal.uset(1)">×1</button><button type="button" onclick="BBXMeal.uset(2)">×2</button><button type="button" onclick="BBXMeal.uset(3)">×3</button><button type="button" onclick="BBXMeal.uset(4)">×4</button><button type="button" onclick="BBXMeal.uset(5)">×5</button><button type="button" onclick="BBXMeal.uset(6)">×6</button></div>
   <div class="mf-qty" id="mfGq"><button type="button" onclick="BBXMeal.qty(-1)" aria-label="Moins">−</button><div class="mf-in big"><input id="mfQty" type="text" inputmode="decimal" placeholder="100" aria-label="Quantité"><i id="mfQu">g</i></div><button type="button" onclick="BBXMeal.qty(1)" aria-label="Plus">+</button></div>
   <div class="mf-units" id="mfUnits" style="display:none"></div>
   <div class="mf-seg" id="mfSeg"><button type="button" class="on" onclick="BBXMeal.unit('g')">grammes</button><button type="button" onclick="BBXMeal.unit('ml')">millilitres</button></div><input type="hidden" id="mfUnit" value="g">
