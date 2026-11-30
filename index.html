@@ -3785,8 +3785,7 @@ html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-ic{ display:inline-bl
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-leaf{ --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 4C9 4 4 9.5 4 16c0 1.4.3 2.6.8 3.6C7 14 11 10.5 16 9c-4.3 2.5-7.3 6-8.6 10.6 1 .3 2 .4 3 .4C17 20 20 13 20 4z'/%3E%3C/svg%3E"); background:#3FAE49; width:26px; height:26px; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-scale{ --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18M7 21h10M5 7h14M12 5.5V7'/%3E%3Cpath d='M5 7l-3 7a3.2 3.2 0 0 0 6 0zM19 7l-3 7a3.2 3.2 0 0 0 6 0z'/%3E%3C/svg%3E"); }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-layers{ --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 3l9 5-9 5-9-5z'/%3E%3Cpath d='M3 13l9 5 9-5'/%3E%3C/svg%3E"); width:22px; height:22px; }
-html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-per{ display:inline-flex; align-items:center; gap:4px; margin-left:auto; padding:6px 12px; border-radius:999px; background:#EEF0F6; font-size:12.5px; font-weight:700; color:#2B2F3A; }
-html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-per::after{ content:''; width:10px; height:10px; background:#2B2F3A; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat; transform:rotate(90deg); }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-per{ display:inline-flex; align-items:center; gap:4px; margin-left:auto; white-space:nowrap; flex:none; padding:6px 12px; border-radius:999px; background:#EEF0F6; font-size:12.5px; font-weight:700; color:#2B2F3A; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfPrev{ flex-grow:0 !important; border-radius:0 0 22px 22px !important; padding:6px 10px 16px !important; justify-content:flex-start !important; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfPrev>.mf-mac{ margin-bottom:0 !important; }
 /* carte Scanner le tableau */
@@ -4077,7 +4076,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 30/11 · 11 h 50</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 30/11 · 12 h 00</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
@@ -4527,6 +4526,7 @@ function fEmo(name,cur){
       if(!mac){ const D=[['Calories','mfKcal',0,'kcal','#2E7D1E'],['Protéines','mfProt',1,'g','#0F7C8A'],['Lipides','mfFat',1,'g','#B45F06'],['Glucides','mfCarb',1,'g','#C8102E']];
         pv.innerHTML='<small class="mp-for"></small><div class="mf-micro mf-mac">'+D.map(x=>'<span style="--c:'+x[4]+'"><i>'+x[0]+'</i><b><input type="text" inputmode="decimal" placeholder="0" data-s="'+x[1]+'" data-d="'+x[2]+'"><u>'+x[3]+'</u></b></span>').join('')+'</div>'; mac=pv.querySelector('.mf-mac'); }
       pv.querySelector('.mp-for').textContent='pour '+r1(eff)+' '+u;
+      { const pe=document.querySelector('#mealForm .mf2-per'); if(pe){ if(fm.basis==='u'&&fm.serving>0){ const n=r2(num($('mfUn').value)||eff/fm.serving), l=unitLabel(); pe.textContent=String(n).replace('.',',')+' '+(n>1&&!/s$/.test(l)?l+'s':l)+' · '+String(r1(eff)).replace('.',',')+' '+u; } else pe.textContent='Pour '+String(r1(eff)).replace('.',',')+' '+u; } }
       mac.querySelectorAll('input').forEach(inp=>{ if(document.activeElement===inp) return; const v=num($(inp.dataset.s).value); inp.value=(isNaN(v)||v<0)?'':String(+(v*eff/100).toFixed(+inp.dataset.d)); });
       { const sp=mac.children, P4=Math.max(0,num($('mfProt').value)||0)*4, F9=Math.max(0,num($('mfFat').value)||0)*9, C4=Math.max(0,num($('mfCarb').value)||0)*4, T=P4+F9+C4;   // anneaux du thème Bêta : part de chaque macro dans les calories
         if(sp.length>=4){ sp[1].style.setProperty('--p',T?Math.round(P4/T*100):0); sp[2].style.setProperty('--p',T?Math.round(F9/T*100):0); sp[3].style.setProperty('--p',T?Math.round(C4/T*100):0); } }
