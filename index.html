@@ -3831,6 +3831,18 @@ html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUg:not(#z){ font-size:0 !im
 /* Accueil : petite feuille verte devant « Aujourd’hui » */
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealView #mlDay{ display:inline-flex !important; align-items:center; gap:8px; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealView #mlDay::before{ content:''; flex:none; width:.95em; height:.95em; background:#3FAE49; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 4C9 4 4 9.5 4 16c0 1.4.3 2.6.8 3.6C7 14 11 10.5 16 9c-4.3 2.5-7.3 6-8.6 10.6 1 .3 2 .4 3 .4C17 20 20 13 20 4z'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 4C9 4 4 9.5 4 16c0 1.4.3 2.6.8 3.6C7 14 11 10.5 16 9c-4.3 2.5-7.3 6-8.6 10.6 1 .3 2 .4 3 .4C17 20 20 13 20 4z'/%3E%3C/svg%3E") center/contain no-repeat; }
+/* Fiche produit : valeurs collées sous « Valeurs nutritionnelles », bouton Scanner un peu plus petit */
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfPrev:not(#z){ justify-content:flex-start !important; padding-top:clamp(6px,1.2vh,12px) !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfPrev>.mf-mac:not(#z){ margin-top:0 !important; margin-bottom:0 !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .fv-nut>.fv-h:not(#z){ padding-bottom:0 !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta:not(#z){ min-height:clamp(50px,6.6vh,66px) !important; padding:6px 14px !important; border-radius:20px !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta::before{ width:30px !important; height:30px !important; margin:0 12px 0 2px !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3 .mf2-ot b{ font-size:clamp(15px,2vh,16.5px) !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3 .mf2-ot small{ font-size:12px !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3 .mf2-chev{ width:17px !important; height:17px !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfPrev:not(#z){ flex-grow:1 !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-name:not(#z){ flex-grow:1 !important; display:flex !important; flex-direction:column !important; justify-content:center !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3:not(#z){ padding-bottom:clamp(10px,2vh,22px) !important; }
 </style>
 <style id="mhSub">.mh-sub{ display:none; }</style>
 <style id="srB2base">#mealSearch .sr-hb,#mealSearch .sr-tabs{ display:none; }</style>
@@ -4052,7 +4064,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 30/11 · 14 h 00</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 30/11 · 16 h 00</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
