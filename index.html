@@ -3843,6 +3843,15 @@ html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3 .mf2-chev{ width:17px
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfPrev:not(#z){ flex-grow:1 !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-name:not(#z){ flex-grow:1 !important; display:flex !important; flex-direction:column !important; justify-content:center !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3:not(#z){ padding-bottom:clamp(10px,2vh,22px) !important; }
+/* Clavier intégré de la fiche produit */
+#mfPad{ display:none; }
+#mealForm #mfPad.show{ display:grid; position:fixed; left:0; right:0; bottom:0; z-index:60; grid-template-columns:repeat(3,1fr); gap:8px; padding:10px 8px calc(10px + env(safe-area-inset-bottom)); background:#D5D8DF; border-radius:22px 22px 0 0; box-shadow:0 -8px 24px rgba(20,24,40,.12); }
+html.mt-beta body:not(#b3x) #mealForm #mfPad button:not(#z){ height:52px !important; border:0 !important; border-radius:12px !important; background:#fff !important; color:#15171C !important; font-family:inherit !important; font-size:26px !important; font-weight:500 !important; line-height:1 !important; padding:0 !important; box-shadow:0 1px 0 rgba(0,0,0,.18); -webkit-tap-highlight-color:transparent; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
+html.mt-beta body:not(#b3x) #mealForm #mfPad button:is([data-k=","],[data-k="del"]):not(#z){ font-size:28px !important; background:transparent !important; box-shadow:none; font-size:26px; }
+html.mt-beta body:not(#b3x) #mealForm #mfPad button.hit:not(#z){ background:#AEB4C2 !important; }
+html.mt-beta body:not(#b3x) #mealForm #mfPad button.hit:is([data-k=","],[data-k="del"]):not(#z){ background:rgba(0,0,0,.12) !important; }
+html.mt-beta body:not(#b3x) #mealForm.kp:not(#z){ padding-bottom:calc(270px + env(safe-area-inset-bottom)) !important; }
+html.mt-beta body:not(#b3x) #mealForm #mfPad button:not(.hit):not([data-k=","]):not([data-k="del"]):is(:hover,:focus,:active):not(#z){ background:#fff !important; }
 </style>
 <style id="mhSub">.mh-sub{ display:none; }</style>
 <style id="srB2base">#mealSearch .sr-hb,#mealSearch .sr-tabs{ display:none; }</style>
@@ -3994,6 +4003,11 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
       <div class="cm-seg" id="themeSeg" role="group" aria-label="Thème"><button data-u="normal" onclick="BBXMeal.setTheme('normal')">Classique</button><button data-u="beta" onclick="BBXMeal.setTheme('beta')">Bêta</button><button data-u="beta3" onclick="BBXMeal.setTheme('beta3')">Normal</button></div>
       <div class="cm-d" id="themeD"></div></div>
   </div>
+  <div class="cf-sec" style="--c:#A9B0F5"><div class="cf-h"><i>🔢</i>Fiche produit</div>
+    <div class="cm-box"><div class="cm-t">Clavier intégré</div>
+      <div class="cm-seg" id="kpSeg" role="group" aria-label="Clavier intégré"><button data-u="0" onclick="BBXMeal.setKp(0)">Non</button><button data-u="1" onclick="BBXMeal.setKp(1)">Oui</button></div>
+      <div class="cm-d">Oui : dans la fiche produit, un pavé de chiffres (0-9, virgule, effacer) remplace le clavier du téléphone.</div></div>
+  </div>
   <div class="cf-sec" style="--c:#FFD36E"><div class="cf-h"><i>💡</i>Idées</div>
     <div class="cm-box"><div class="cm-t">Version du bouton Idées</div>
       <div class="cm-seg" id="ideasSeg" role="group" aria-label="Version des idées"><button data-u="base" onclick="BBXMeal.setIdeas('base')">Idées</button><button data-u="plus" onclick="BBXMeal.setIdeas('plus')">Idées +</button></div>
@@ -4064,7 +4078,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 30/11 · 16 h 00</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 30/11 · 16 h 20</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
@@ -4133,7 +4147,7 @@ window.BBXBk=(function(){
   <div id="mfMicro"></div>
   <div class="mf-qty" id="mfUq" style="display:none"><button type="button" onclick="BBXMeal.uqty(-1)" aria-label="Moins">−</button><div class="mf-in big"><input id="mfUn" type="text" inputmode="decimal" placeholder="1" aria-label="Nombre d’unités"><i id="mfUl">unité</i><input id="mfUgIn" type="text" inputmode="decimal" aria-label="Quantité en grammes"><u id="mfUgU">g</u></div><button type="button" onclick="BBXMeal.uqty(1)" aria-label="Plus">+</button></div>
   <div class="mf-ug" id="mfUg" style="display:none"></div>
-  <div class="mf2-h" id="mf2Hp"><span class="mf2-ic mf2-layers" aria-hidden="true"></span>Portion</div><div class="mf-mult" id="mfMult"><button type="button" onclick="BBXMeal.uset(1)">×1</button><button type="button" onclick="BBXMeal.uset(2)">×2</button><button type="button" onclick="BBXMeal.uset(3)">×3</button><button type="button" onclick="BBXMeal.uset(4)">×4</button><button type="button" onclick="BBXMeal.uset(5)">×5</button><button type="button" onclick="BBXMeal.uset(6)">×6</button></div>
+  <div class="mf2-h" id="mf2Hp"><span class="mf2-ic mf2-layers" aria-hidden="true"></span>Portion</div><div class="mf-mult" id="mfMult"><button type="button" onclick="BBXMeal.uset(1)">×1</button><button type="button" onclick="BBXMeal.uset(2)">×2</button><button type="button" onclick="BBXMeal.uset(3)">×3</button><button type="button" onclick="BBXMeal.uset(4)">×4</button><button type="button" onclick="BBXMeal.uset(5)">×5</button><button type="button" onclick="BBXMeal.uset(6)">×6</button></div><div id="mfPad" aria-hidden="true"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k=",">,</button><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="Effacer">⌫</button></div>
   <div class="mf-qty" id="mfGq"><button type="button" onclick="BBXMeal.qty(-1)" aria-label="Moins">−</button><div class="mf-in big"><input id="mfQty" type="text" inputmode="decimal" placeholder="100" aria-label="Quantité"><i id="mfQu">g</i></div><button type="button" onclick="BBXMeal.qty(1)" aria-label="Plus">+</button></div>
   <div class="mf-units" id="mfUnits" style="display:none"></div>
   <div class="mf-seg" id="mfSeg"><button type="button" class="on" onclick="BBXMeal.unit('g')">grammes</button><button type="button" onclick="BBXMeal.unit('ml')">millilitres</button></div><input type="hidden" id="mfUnit" value="g">
@@ -4435,7 +4449,7 @@ function fEmo(name,cur){
   function refresh(){ saveDef(); save(); build(); calc(); renderCfg(); }
   function renderCfg(){
     usdaSeg();
-    themeSeg(); ideasSeg(); mf2Seg();
+    themeSeg(); ideasSeg(); mf2Seg(); kpSeg();
     lensSeg();
     if(window.BBXSync) BBXSync.render();
     ciqSeg();
@@ -5010,6 +5024,30 @@ function fEmo(name,cur){
   function ideaWant(v,clr){ const n=parseInt(String(v).replace(/[^0-9]/g,''),10); ideaState.want=(n>0&&n<=3000)?n:0; if(clr){ const i=$('idWant'); if(i) i.value=''; } renderIdeas(); }
   const IDPK='phy-ideasplus', ideasPlusOn=()=>{ try{ return localStorage.getItem(IDPK)==='1'; }catch(e){ return false; } };
   const MF2K='phy-mfv2';
+  /* ----- clavier intégré (réglage, désactivé par défaut) ----- */
+  const KPK='phy-kpad';
+  const kpOn=()=>{ try{ return localStorage.getItem(KPK)==='1'; }catch(e){ return false; } };
+  window.__bbxKpOn=kpOn;
+  const kpIsNum=i=>i&&i.tagName==='INPUT'&&i.closest&&i.closest('#mealForm')&&(i.dataset.kp||/^(decimal|numeric)$/.test(i.getAttribute('inputmode')||''));
+  let kpT=null;
+  function kpApply(){ const on=kpOn(); document.querySelectorAll('#mealForm input').forEach(i=>{ const im=i.getAttribute('inputmode'); if(on){ if(im==='decimal'||im==='numeric'){ i.dataset.kp=im; i.setAttribute('inputmode','none'); } } else if(i.dataset.kp){ i.setAttribute('inputmode',i.dataset.kp); delete i.dataset.kp; } }); if(!on) kpHide(); }
+  function kpSeg(){ const v=kpOn()?'1':'0'; document.querySelectorAll('#kpSeg [data-u]').forEach(b=>{ const o=b.dataset.u===v; b.classList.toggle('on',o); b.setAttribute('aria-pressed',o); }); kpApply(); }
+  function kpHide(){ const P=$('mfPad'); if(P) P.classList.remove('show'); const F=$('mealForm'); if(F) F.classList.remove('kp'); kpT=null; }
+  function kpShow(t){ kpT=t; t.dataset.kpFresh='1'; const P=$('mfPad'), F=$('mealForm'); P.classList.add('show'); F.classList.add('kp');
+    const place=()=>{ if(kpT!==t) return; const ph=P.getBoundingClientRect().top, fr=F.getBoundingClientRect().top, h=document.querySelector('#mealForm .fv-nut>.fv-h');
+      if(h&&(t.id==='mfUgIn'||t.id==='mfQty')){ const d=h.getBoundingClientRect().top-(fr+6); if(t.getBoundingClientRect().bottom-d<ph-10){ F.scrollTop=Math.max(0,F.scrollTop+d); return; } }
+      const r=t.getBoundingClientRect(), want=fr+(ph-fr)*0.4, dy=(r.top+r.height/2)-want; if(r.bottom>ph-10||r.top<fr+10) F.scrollTop=Math.max(0,F.scrollTop+dy); };
+    place(); setTimeout(place,60); setTimeout(place,250); }
+  document.addEventListener('focusin',e=>{ const t=e.target; if(!kpOn()||!kpIsNum(t)) return; if(t.getAttribute('inputmode')!=='none'){ t.dataset.kp=t.getAttribute('inputmode'); t.setAttribute('inputmode','none'); } kpShow(t); },true);
+  document.addEventListener('focusout',e=>{ if(!kpT) return; setTimeout(()=>{ const a=document.activeElement; if(!(kpOn()&&kpIsNum(a))) kpHide(); },60); },true);
+  (function(){ const P=$('mfPad'); if(!P) return;
+    P.addEventListener('pointerdown',e=>{ e.preventDefault(); const b=e.target.closest('button[data-k]'); const t=kpT; if(!b||!t) return; const k=b.dataset.k; let v=String(t.value||''); const fresh=t.dataset.kpFresh==='1'; delete t.dataset.kpFresh;
+      if(k==='del') v=fresh?'':v.slice(0,-1);
+      else if(k===','){ if(fresh) v='0,'; else if(!/[.,]/.test(v)) v=(v||'0')+','; }
+      else { v=fresh?k:(v==='0'?k:v+k); if(v.replace(/[^0-9]/g,'').length>6) return; }
+      t.value=v; t.dispatchEvent(new Event('input',{bubbles:true})); b.classList.add('hit'); setTimeout(()=>b.classList.remove('hit'),120); });
+    P.addEventListener('mousedown',e=>e.preventDefault()); })();
+
   function mf2Seg(){ let v='0'; document.documentElement.classList.toggle('mf2',v==='1'); document.querySelectorAll('#mf2Seg [data-u]').forEach(b=>{ const o=b.dataset.u===v; b.classList.toggle('on',o); b.setAttribute('aria-pressed',o); }); }
   function ideasSeg(){ const v=ideasPlusOn()?'plus':'base'; document.querySelectorAll('#ideasSeg [data-u]').forEach(b=>{ const o=b.dataset.u===v; b.classList.toggle('on',o); b.setAttribute('aria-pressed',o); }); const d=$('ideasD'); if(d) d.textContent=v==='plus'?'Idées + : un assistant à qui tu demandes des idées de repas, des recettes, des snacks… (connexion au compte nécessaire).':'Idées : la version de base.'; }
 
@@ -5502,7 +5540,7 @@ function fEmo(name,cur){
   // clavier : le champ en cours de saisie est remonté dans la partie visible de l'écran (au-dessus du clavier)
   { const touch=(navigator.maxTouchPoints||0)>0;
     const place=el=>{ try{
-        const box=el.closest('.mc-ov'); if(!box||document.activeElement!==el) return;
+        const box=el.closest('.mc-ov'); if(!box||document.activeElement!==el) return; if(window.__bbxKpOn&&window.__bbxKpOn()&&el.closest('#mealForm')&&el.dataset.kp){ box.style.paddingBottom=''; return; }
         const vv=window.visualViewport, ih=window.innerHeight; let top=vv?vv.offsetTop:0, vh=vv?vv.height:ih, kb=Math.max(0,ih-vh-top);
         if(kb<60&&touch){ kb=Math.round(ih*0.42); vh=ih-kb; top=0; }   // clavier non signalé par le navigateur : hauteur estimée
         box.style.paddingBottom=kb>=60?(kb+160)+'px':'';
@@ -6628,6 +6666,7 @@ function fEmo(name,cur){
     setCiq:v=>{ try{ localStorage.setItem(CIQON,v==='off'?'off':'on'); }catch(e){} ciqSeg(); },
     setUsda:v=>{ try{ localStorage.setItem(USDAON,v==='off'?'off':'on'); }catch(e){} usdaSeg(); },
     chatSend:t=>chatSend(t), chatAdd:(a,b)=>chatAdd(a,b), chatProd:(a,b)=>chatProd(a,b), chatLk:(a,b)=>chatLk(a,b), chatClose:()=>{ $('mealChat').classList.remove('show'); $('mealChatBg').classList.remove('show'); }, chatClear:()=>{ chat.msgs=[]; chatSave(); chatRender(); }, chatGrow:el=>chatGrow(el),
+    setKp:v=>{ try{ localStorage.setItem(KPK,v?'1':'0'); }catch(e){} kpSeg(); },
     setMf2:v=>{ try{ localStorage.setItem(MF2K,v?'1':'0'); }catch(e){} mf2Seg(); },
     setIdeas:v=>{ try{ localStorage.setItem(IDPK,v==='plus'?'1':'0'); }catch(e){} ideasSeg(); },
     setTheme:v=>{ v=(v==='beta'||v==='beta3')?v:'normal'; try{ localStorage.setItem(THEMEKEY,v); }catch(e){} document.documentElement.classList.add('mt-beta'); document.documentElement.classList.toggle('mt-b2',v!=='normal'); document.documentElement.classList.toggle('mt-b3',v==='beta3'); themeSeg(); ideasSeg(); },
