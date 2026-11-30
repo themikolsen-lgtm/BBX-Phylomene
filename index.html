@@ -3888,6 +3888,13 @@ html.kpad.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm:has(#mfUq[style*="none"])
 html.kpad.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm:has(#mfUq[style*="none"]) #mfUg:not(#z){ padding:0 !important; margin:0 !important; }
 @media (max-height:800px){ html.kpad.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-name:not(#z){ padding-top:2px !important; } html.kpad.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .fv-nut>.fv-h:not(#z){ padding-top:6px !important; } }
 html.kpad.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfPad button[data-k="del"]:not(#z):not(#y){ font-size:0 !important; }
+/* pavé actif : mêmes hauteurs en Unité et en 100 g (rien ne bouge), espace libre réparti, éléments réduits si l’écran est juste */
+html.kpad.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUg:not(#z):not(#y){ display:block !important; height:0 !important; min-height:0 !important; padding:0 !important; margin:0 !important; overflow:hidden !important; }
+html.kpad.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(.mf-name,#mfPrev):not(#z):not(#y){ flex-grow:1 !important; }
+html.kpad.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta:not(#z):not(#y){ min-height:clamp(40px,5vh,54px) !important; padding-top:4px !important; padding-bottom:4px !important; }
+html.kpad.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta::before{ width:clamp(24px,3.2vh,30px) !important; height:clamp(24px,3.2vh,30px) !important; }
+html.kpad.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-mac>span b:not(#z):not(#y){ height:clamp(40px,5.6vh,64px) !important; }
+html.kpad.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-mac>span b input:not(#z){ font-size:clamp(15px,2vh,20px) !important; }
 </style>
 <style id="mhSub">.mh-sub{ display:none; }</style>
 <style id="srB2base">#mealSearch .sr-hb,#mealSearch .sr-tabs{ display:none; }</style>
@@ -4114,7 +4121,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 30/11 · 17 h 00</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 30/11 · 17 h 10</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
