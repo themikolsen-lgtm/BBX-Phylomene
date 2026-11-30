@@ -3583,21 +3583,22 @@ html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfBasis .bz{ color:#15171C !i
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfBasis .bz.on{ background:#8EC5FF !important; color:#15171C !important; box-shadow:none !important; }
 
 /* fiche produit, mode « Pour … g » : plus de compteur, de portions ni de choix g/ml (tout se règle dans le bouton) */
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfGq,#mfUnits,#mfSeg){ display:none !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUnits,#mfSeg){ display:none !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfGq[style*="none"]{ display:none !important; }
 
 /* fiche produit, mode unité : − 1 + en pilules grises, « soit … g » sous le nombre ; bouton Ajouter vert clair */
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq{ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px; }
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq>button{ height:58px !important; width:100% !important; min-width:0 !important; border-radius:999px !important; border:0 !important; background:#fff !important; box-shadow:none !important; color:#15171C !important; font-size:30px !important; font-weight:800 !important; }
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq .mf-in{ background:none !important; border:0 !important; box-shadow:none !important; }
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq #mfUn{ width:3ch !important; font-size:36px !important; font-weight:900 !important; text-align:center !important; background:none !important; border:0 !important; padding:0 !important; }
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq #mfUl{ display:none !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq,#mfGq){ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq,#mfGq)>button{ height:58px !important; width:100% !important; min-width:0 !important; border-radius:999px !important; border:0 !important; background:#fff !important; box-shadow:none !important; color:#15171C !important; font-size:30px !important; font-weight:800 !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq,#mfGq) .mf-in{ background:none !important; border:0 !important; box-shadow:none !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq,#mfGq) #mfUn{ width:3ch !important; font-size:36px !important; font-weight:900 !important; text-align:center !important; background:none !important; border:0 !important; padding:0 !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq,#mfGq) #mfUl{ display:none !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUg:not([style*="none"]){ display:block !important; text-align:center; margin:0 !important; padding:2px 0 14px !important; background:#fff !important; font-size:12px !important; font-weight:500 !important; color:#6B7280 !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-btns #mfOk{ width:auto !important; min-width:0 !important; height:52px !important; padding:0 64px !important; border-radius:999px !important; background:#6DD35A !important; border:0 !important; box-shadow:none !important; color:#fff !important; gap:0 !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-btns #mfOk svg{ display:none !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-btns #mfOk #mfOkT{ font-size:17px !important; font-weight:800 !important; color:#fff !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-btns #mfOk:active{ transform:scale(.97); }
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq{ margin-bottom:0 !important; padding-bottom:0 !important; }
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq>button:active{ background:#F1F2F4 !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq,#mfGq){ margin-bottom:0 !important; padding-bottom:0 !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq,#mfGq)>button:active{ background:#F1F2F4 !important; }
 
 /* fiche produit : une seule carte blanche ; la zone des valeurs s'étire pour que quantité + Ajouter soient en bas de l'écran */
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfPrev{ flex-grow:1 !important; }
@@ -3614,8 +3615,8 @@ html.mt-beta.mt-b2.mt-b3 body:not(#b3x) .mc-head>b, html.mt-beta.mt-b2.mt-b3 bod
 
 /* fiche produit : bloc quantité plus resserré */
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfBasis{ margin-bottom:0 !important; padding-bottom:2px !important; }
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq{ margin-top:0 !important; padding-top:4px !important; }
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq>button{ height:50px !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq,#mfGq){ margin-top:0 !important; padding-top:4px !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq,#mfGq)>button{ height:50px !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUg:not([style*="none"]){ padding:0 0 6px !important; margin-top:-4px !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfMult{ margin-top:0 !important; padding-top:2px !important; }
 
@@ -3627,7 +3628,7 @@ html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-name{ padding-top:var(--sp
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-nsl:not([hidden]){ padding-bottom:var(--sp2) !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .fv-nut>.fv-h{ padding-top:var(--sp2) !important; padding-bottom:var(--sp1) !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfPrev{ padding-top:var(--sp1) !important; padding-bottom:var(--sp2) !important; }
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq{ padding-top:var(--sp1) !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq,#mfGq){ padding-top:var(--sp1) !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUg:not([style*="none"]){ padding-bottom:var(--sp1) !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfMult{ padding-bottom:var(--sp2) !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-btns{ padding-top:var(--sp1) !important; padding-bottom:var(--sp3) !important; }
@@ -3729,8 +3730,8 @@ html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-mac>span b input{ font-siz
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-mac>span b u{ font-size:clamp(11px,1.4vh,13.5px) !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-mac>span i, html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-mac>span:nth-child(1) i{ font-size:clamp(13.5px,1.8vh,16px) !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-nameview{ font-size:clamp(18px,2.5vh,23px) !important; }
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq>button{ height:clamp(50px,6.6vh,64px) !important; }
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq #mfUn{ font-size:clamp(36px,5vh,50px) !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq,#mfGq)>button{ height:clamp(50px,6.6vh,64px) !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq,#mfGq) #mfUn{ font-size:clamp(36px,5vh,50px) !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-btns #mfOk{ height:clamp(52px,6.8vh,62px) !important; font-size:clamp(17px,2.2vh,19px) !important; }
 /* écran haut : « Scanner le tableau » passe sous « Valeurs nutritionnelles » */
 @media (min-height:760px){ html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .fv-nut>.fv-h{ flex-direction:column !important; gap:clamp(8px,1.4vh,14px) !important; text-align:center !important; font-size:clamp(14px,1.9vh,16px) !important; }
@@ -3741,7 +3742,7 @@ html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfBasis{ display:flex !import
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfBasis::before{ left:16px !important; right:16px !important; top:0 !important; bottom:0 !important; width:auto !important; height:auto !important; inset:0 16px !important; transform:none !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfBasis .bz{ flex:1 1 0 !important; min-width:0 !important; margin:5px !important; height:clamp(44px,5.6vh,52px) !important; display:flex !important; align-items:center !important; justify-content:center !important; padding:0 6px !important; }
 /* Espaces réguliers : sélecteur → quantité → « soit X g » → ×2… → Ajouter */
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq{ padding-top:clamp(10px,2.2vh,24px) !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq,#mfGq){ padding-top:clamp(10px,2.2vh,24px) !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUg{ margin-top:-2px !important; padding-bottom:0 !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfMult{ padding-top:clamp(8px,1.6vh,18px) !important; padding-bottom:0 !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-btns{ padding-top:clamp(12px,2.4vh,26px) !important; }
@@ -3754,10 +3755,10 @@ html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mc-head{ gap:6px !important; 
   html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(.fv-h,#mfOcrB3) #mfOcrCta::after{ font-size:clamp(14px,2.1vh,18px); } }
 /* Quantité en mode Unité : on affiche les grammes (ex. 140 g) ; − / + = une unité ; dessous « 1 unité » */
 #mealForm #mfUgIn, #mealForm #mfUgU{ display:none; }
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq #mfUn{ display:none !important; }
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq .mf-in{ display:flex !important; align-items:baseline !important; justify-content:center !important; gap:3px !important; }
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq #mfUgIn{ display:block !important; width:4ch; min-width:0 !important; font-size:clamp(34px,4.8vh,48px) !important; font-weight:900 !important; text-align:center !important; background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important; margin:0 !important; color:#15171C !important; font-family:inherit !important; outline:none; }
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq #mfUgU{ display:block !important; text-decoration:none !important; font-size:clamp(20px,2.8vh,26px) !important; font-weight:800 !important; color:#15171C !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq,#mfGq) #mfUn{ display:none !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq,#mfGq) .mf-in{ display:flex !important; align-items:baseline !important; justify-content:center !important; gap:3px !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq #mfUgIn,#mfGq #mfQty){ display:block !important; width:4ch; min-width:0 !important; font-size:clamp(34px,4.8vh,48px) !important; font-weight:900 !important; text-align:center !important; background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important; margin:0 !important; color:#15171C !important; font-family:inherit !important; outline:none; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq #mfUgU,#mfGq #mfQu){ display:block !important; text-decoration:none !important; font-size:clamp(20px,2.8vh,26px) !important; font-weight:800 !important; color:#15171C !important; }
 /* ×1 … ×5 : 5 boutons qui tiennent sur toutes les largeurs */
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfMult{ gap:clamp(6px,2vw,10px) !important; padding-left:16px !important; padding-right:16px !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfMult button{ flex:1 1 0 !important; max-width:66px !important; min-width:0 !important; }
@@ -3778,7 +3779,7 @@ html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfCode .mfc-h{ display:fl
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfCode .mfc-h::before{ content:''; width:18px; height:14px; background:#3F4555; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 5h2v14H3zM7 5h1v14H7zM10 5h2v14h-2zM14 5h1v14h-1zM17 5h1v14h-1zM20 5h1v14h-1z'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 5h2v14H3zM7 5h1v14H7zM10 5h2v14h-2zM14 5h1v14h-1zM17 5h1v14h-1zM20 5h1v14h-1z'/%3E%3C/svg%3E") center/contain no-repeat; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfCode .mfc-n{ font-size:12.5px !important; font-weight:700 !important; letter-spacing:.04em; }
 /* cartes */
-html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm :is(.fv-nut>.fv-h,#mfPrev,#mfOcrB3,#mf2Hq,#mfBasis,#mfUq,#mfUg,#mf2Hp,#mfMult){ margin-left:14px !important; margin-right:14px !important; background:#fff !important; border-radius:0 !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm :is(.fv-nut>.fv-h,#mfPrev,#mfOcrB3,#mf2Hq,#mfBasis,#mfUq,#mfGq,#mfUg,#mf2Hp,#mfMult){ margin-left:14px !important; margin-right:14px !important; background:#fff !important; border-radius:0 !important; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .fv-nut>.fv-h{ margin-top:12px !important; border-radius:22px 22px 0 0 !important; display:flex !important; flex-direction:row !important; align-items:center !important; justify-content:flex-start !important; gap:10px !important; padding:16px 16px 4px !important; font-size:16px !important; font-weight:800 !important; color:#15171C !important; text-align:left !important; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .fv-nut>.fv-h #mfOcrCta{ display:none !important; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-ic{ display:inline-block; flex:none; width:24px; height:24px; -webkit-mask:var(--ic) center/contain no-repeat; mask:var(--ic) center/contain no-repeat; background:#3E3CB8; }
@@ -3802,9 +3803,9 @@ html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-chev{ display:block !
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-h{ display:flex !important; align-items:center; gap:10px; font-size:16px; font-weight:800; color:#15171C; padding:16px 16px 6px; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mf2Hq{ order:12; margin-top:12px !important; border-radius:22px 22px 0 0 !important; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfBasis{ padding-top:4px !important; padding-bottom:4px !important; }
-html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq{ padding:clamp(8px,1.6vh,16px) 16px 0 !important; grid-template-columns:auto 1fr auto !important; }
-html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq>button{ width:clamp(50px,6.4vh,60px) !important; height:clamp(50px,6.4vh,60px) !important; border-radius:50% !important; background:#E6E8FA !important; color:#1E2130 !important; font-size:28px !important; }
-html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq>button:active{ background:#D5D8F3 !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm :is(#mfUq,#mfGq){ padding:clamp(8px,1.6vh,16px) 16px 0 !important; grid-template-columns:auto 1fr auto !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm :is(#mfUq,#mfGq)>button{ width:clamp(50px,6.4vh,60px) !important; height:clamp(50px,6.4vh,60px) !important; border-radius:50% !important; background:#E6E8FA !important; color:#1E2130 !important; font-size:28px !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm :is(#mfUq,#mfGq)>button:active{ background:#D5D8F3 !important; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUg{ border-radius:0 0 22px 22px !important; padding:0 0 14px !important; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm:has(#mfUg[style*="none"]) #mfBasis{ border-radius:0 0 22px 22px !important; padding-bottom:14px !important; }
 /* carte Portion */
@@ -3818,9 +3819,9 @@ html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf-btns{ margin-top:auto 
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf-btns #mfOk{ display:flex !important; align-items:center !important; justify-content:center !important; gap:10px !important; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf-btns #mfOk::before{ content:''; width:20px; height:20px; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat; }
 /* Bêta 2 : ajustements de hauteur (tout tient sans défiler) */
-html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq{ grid-template-columns:1fr auto 1fr !important; }
-html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq>button:first-child{ justify-self:start; }
-html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq>button:last-child{ justify-self:end; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm :is(#mfUq,#mfGq){ grid-template-columns:1fr auto 1fr !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm :is(#mfUq,#mfGq)>button:first-child{ justify-self:start; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm :is(#mfUq,#mfGq)>button:last-child{ justify-self:end; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm :is(.fv-nut>.fv-h,#mfOcrB3,#mf2Hq,#mf2Hp){ margin-top:clamp(8px,1.3vh,12px) !important; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .fv-nut>.fv-h{ padding-top:clamp(10px,1.8vh,16px) !important; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfPrev{ padding-bottom:clamp(10px,1.8vh,16px) !important; }
@@ -3828,8 +3829,8 @@ html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta{ min-he
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-h{ padding:clamp(10px,1.7vh,16px) 16px clamp(2px,.6vh,6px) !important; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfBasis{ padding-top:2px !important; padding-bottom:2px !important; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfBasis .bz{ height:clamp(40px,5.2vh,50px) !important; }
-html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq{ padding-top:clamp(4px,1vh,12px) !important; }
-html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq>button{ width:clamp(46px,6vh,58px) !important; height:clamp(46px,6vh,58px) !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm :is(#mfUq,#mfGq){ padding-top:clamp(4px,1vh,12px) !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm :is(#mfUq,#mfGq)>button{ width:clamp(46px,6vh,58px) !important; height:clamp(46px,6vh,58px) !important; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUg{ padding-bottom:clamp(8px,1.4vh,14px) !important; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfMult{ padding-bottom:clamp(10px,1.6vh,14px) !important; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf-btns{ padding-top:clamp(10px,1.6vh,16px) !important; padding-bottom:clamp(10px,2vh,22px) !important; }
@@ -3858,12 +3859,12 @@ html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .fv-nut>.fv-h:not(#z){ whi
 /* carte Scanner : texte toujours aligné à gauche */
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf2-ot{ align-items:flex-start !important; text-align:left !important; }
 /* carte Quantité : boutons − / + entiers (plus coupés), « 7 g » collé, « 1 datte » dessous */
-html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq{ padding-bottom:2px !important; align-items:center !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm :is(#mfUq,#mfGq){ padding-bottom:2px !important; align-items:center !important; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUg:not(#z){ margin-top:0 !important; position:relative; z-index:0; padding-top:2px !important; font-size:12.5px !important; }
-html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq>button{ position:relative; z-index:1; }
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq .mf-in{ align-items:baseline !important; gap:2px !important; height:auto !important; }
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq #mfUgIn{ text-align:right !important; line-height:1.05 !important; height:auto !important; }
-html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUq #mfUgU{ line-height:1 !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm :is(#mfUq,#mfGq)>button{ position:relative; z-index:1; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq,#mfGq) .mf-in{ align-items:baseline !important; gap:2px !important; height:auto !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq #mfUgIn,#mfGq #mfQty){ text-align:right !important; line-height:1.05 !important; height:auto !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq #mfUgU,#mfGq #mfQu){ line-height:1 !important; }
 /* sélecteur Unité / 100 g quand il termine la carte : marge blanche sous la piste */
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm:has(#mfUg[style*="none"]) #mfBasis:not(#z){ padding-bottom:0 !important; border-bottom:14px solid #fff !important; border-radius:0 0 22px 22px !important; }
 html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfBasis:not(#z){ border-top:2px solid #fff; }
@@ -3889,7 +3890,7 @@ html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf-btns:not(#z){ padding-
   html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfBasis:not(#z){ margin-top:clamp(8px,1.3vh,12px) !important; border-top:10px solid #fff !important; border-radius:22px 22px 0 0 !important; }
   html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm:has(#mfUg[style*="none"]) #mfBasis:not(#z){ border-radius:22px !important; }
   html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf-nameview{ font-size:18px !important; }
-  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm #mfUq>button{ width:44px !important; height:44px !important; }
+  html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm :is(#mfUq,#mfGq)>button{ width:44px !important; height:44px !important; }
 }
 @media (max-height:680px){
   html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm .mf-mac>span b{ height:42px !important; }
@@ -3917,6 +3918,24 @@ html.mt-beta.mt-b2.mt-b3:not(.mf2) body:not(#b3x) #mealForm #mfOcrB3 .mf2-chev{ 
 @media (max-height:760px){ html.mt-beta.mt-b2.mt-b3:not(.mf2) body:not(#b3x) #mealForm #mfOcrB3 .mf2-ot small{ display:none; } html.mt-beta.mt-b2.mt-b3:not(.mf2) body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta:not(#z){ min-height:52px !important; } html.mt-beta.mt-b2.mt-b3:not(.mf2) body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta::before{ width:30px; height:30px; } }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3 .mf2-ot :is(b,small){ font-style:normal !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta{ font-style:normal !important; }
+
+/* Mode 100 g : même disposition que le mode Unité (− 100 g +), la place des ×1…×5 reste vide */
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm:has(#mfUq[style*="none"]) #mfGq:not(#z){ display:grid !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfGq:not(#z){ order:12; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfGq #mfQty{ display:block !important; min-width:0 !important; font-size:clamp(34px,4.8vh,48px) !important; font-weight:900 !important; background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important; margin:0 !important; color:#15171C !important; font-family:inherit !important; outline:none; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfGq #mfQu{ display:block !important; font-style:normal !important; font-size:clamp(20px,2.8vh,26px) !important; font-weight:800 !important; color:#15171C !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm:has(#mfUq[style*="none"]) #mfUg:not(#z){ display:block !important; color:transparent !important; user-select:none; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm:has(#mfUq[style*="none"]) #mfMult:not(#z){ display:flex !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm:has(#mfUq[style*="none"]) #mfMult:not(#z) button{ visibility:hidden !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm:has(#mfUq[style*="none"]) #mfMult:not(#z){ visibility:hidden !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfUg::before{ content:'\200b'; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm:has(#mfUq[style*="none"]) #mf2Hp:not(#z){ display:flex !important; visibility:hidden !important; }
+html.mt-beta.mt-b2.mt-b3.mf2 body:not(#b3x) #mealForm:has(#mfUq[style*="none"]) #mfBasis:not(#z){ border-bottom:0 !important; border-radius:0 !important; padding-bottom:2px !important; }
+/* boutons Unité / 100 g : simples libellés (le poids ne se modifie plus dedans) */
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfBasis .bz{ font-weight:700 !important; }
+html.mt-beta.mt-b2.mt-b3:not(.mf2) body:not(#b3x) #mealForm:has(#mfUq[style*="none"]) #mfUg:not(#z){ text-align:center; margin:-4px 0 0 !important; padding:0 0 var(--sp1) !important; background:#fff !important; font-size:12px !important; font-weight:500 !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfGq #mfQu{ margin:0 !important; padding:0 !important; }
+html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfGq #mfQty{ text-align:right !important; }
 </style>
 <style id="mhSub">.mh-sub{ display:none; }</style>
 <style id="srB2base">#mealSearch .sr-hb,#mealSearch .sr-tabs{ display:none; }</style>
@@ -4143,7 +4162,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 30/11 · 12 h 30</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 30/11 · 12 h 45</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
@@ -4541,8 +4560,8 @@ function fEmo(name,cur){
     if(a&&document.activeElement!==a) a.value=has?r1(fm.serving):'';
     const t=$('mfBUt'), g=$('mfBGt'), b3=document.documentElement.classList.contains('mt-b3'), ae=document.activeElement;
     if(b3){   /* Bêta 3 : le poids se modifie directement dans le bouton */
-      if(t&&!(ae&&ae.closest&&ae.closest('#mfBUt'))) t.innerHTML='<input class="mf-bin" data-k="u" type="text" inputmode="decimal" autocomplete="off" aria-label="Poids d’une unité" '+(has?'value="'+r1(fm.serving)+'"':'placeholder="?"')+'> '+u+' • Unité';
-      if(g&&!(ae&&ae.closest&&ae.closest('#mfBGt'))) g.innerHTML='Pour <input class="mf-bin" data-k="g" type="text" inputmode="decimal" autocomplete="off" aria-label="Quantité en '+u+'" value="'+(fm.basis==='g'?(r1(num($('mfQty').value))||100):100)+'"> '+u;
+      if(t&&!(ae&&ae.closest&&ae.closest('#mfBUt'))) t.innerHTML=has?'Unité':'<input class="mf-bin" data-k="u" type="text" inputmode="decimal" autocomplete="off" aria-label="Poids d’une unité" placeholder="?"> '+u+' • Unité';   /* poids modifiable seulement s’il n’est pas encore connu */
+      if(g) g.textContent='Pour 100 '+u;
     } else { if(t) t.textContent=has?('À l’unité · '+r1(fm.serving)+' '+u):'À l’unité'; if(g) g.textContent='Pour 100 '+u; } const uu=$('mfBUu'); if(uu) uu.textContent=u;
     const row=$('mfUE2'); if(row) row.hidden=!(fm.basis==='u'||!has); }
   function basisHi(){ const b=fm.basis; [...$('mfBasis').children].forEach(x=>{ x.classList.toggle('on',x.dataset.b===b); }); }
@@ -4588,6 +4607,7 @@ function fEmo(name,cur){
   function fmPrev(){ try{ basisHi(); fmUnitBtn(); }catch(e){} try{ ocrCta(); }catch(e){}
     fmUnitBtn();
     if(fm.basis==='u'&&fm.serving>0){ const g=num($('mfQty').value); if(document.activeElement===$('mfUn')){ const n=num($('mfUn').value); if(n>=0) $('mfQty').value=r1(n*fm.serving); } else if(g>0) $('mfUn').value=r2(g/fm.serving); if(document.activeElement!==$('mfUgIn')) $('mfUgIn').value=r1(num($('mfQty').value)||0); $('mfUgIn').style.setProperty('width',(Math.max(1,String($('mfUgIn').value).length)*0.62+0.15)+'em','important'); $('mfUgU').textContent=$('mfUnit').value||'g'; { const nn=num($('mfUn').value); document.querySelectorAll('#mfMult button').forEach((bt,ix)=>bt.classList.toggle('on',Math.abs(nn-(ix+1))<0.001)); } $('mfUg').textContent=document.documentElement.classList.contains('mt-b3')?(()=>{ const n=r2(num($('mfUn').value)||0), l=unitLabel(); return String(n).replace('.',',')+' '+(n>1&&!/s$/.test(l)?l+'s':l); })():('= '+r1(num($('mfQty').value)||0)+' '+$('mfUnit').value+' · 1 '+unitLabel()+' ≈ '+r1(fm.serving)+' '+$('mfUnit').value); }
+    if(document.documentElement.classList.contains('mt-b3')) try{ const qi=$('mfQty'); qi.style.setProperty('width',(Math.max(1,String(qi.value||qi.placeholder||'').length)*0.62+0.15)+'em','important'); }catch(e){}
     const k=num($('mfKcal').value), p=num($('mfProt').value), q=num($('mfQty').value), u=$('mfUnit').value, fa=num($('mfFat').value), ca=num($('mfCarb').value);
     { const eff=q>0?q:100, pv=$('mfPrev'); let mac=pv.querySelector('.mf-mac');
       if(!mac){ const D=[['Calories','mfKcal',0,'kcal','#2E7D1E'],['Protéines','mfProt',1,'g','#0F7C8A'],['Lipides','mfFat',1,'g','#B45F06'],['Glucides','mfCarb',1,'g','#C8102E']];
