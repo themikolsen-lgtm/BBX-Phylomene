@@ -3903,6 +3903,28 @@ html.kpad.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-mac>span b input:not(
 }
 }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfBasis .bz .bz-w{ font-style:normal; font-weight:600; opacity:.75; margin-left:3px; white-space:nowrap; }
+/* très petits écrans (S22 dans le navigateur, ~620-700 px de haut) : tout plus serré pour garder le bouton entier */
+@media (max-height:700px){
+  html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mc-head:not(#z):not(#y){ min-height:0 !important; padding-top:6px !important; padding-bottom:4px !important; }
+  html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mc-head h2:not(#z), html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mc-head .mc-t:not(#z){ font-size:21px !important; line-height:1.1 !important; }
+  html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfChips:not(#z){ padding-top:2px !important; padding-bottom:4px !important; }
+  html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfChips button:not(#z){ height:30px !important; font-size:13px !important; }
+  html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-nameview:not(#z){ font-size:16px !important; }
+  html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .fv-nut>.fv-h:not(#z):not(#y){ padding-top:4px !important; font-size:14px !important; }
+  html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-mac>span b:not(#z):not(#y):not(#x){ height:38px !important; }
+  html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-mac>span i:not(#z){ font-size:12.5px !important; }
+  html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-mac:not(#z){ row-gap:3px !important; }
+  html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta:not(#z):not(#y):not(#x){ min-height:38px !important; }
+  html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfOcrB3:not(#z):not(#y){ padding-top:4px !important; padding-bottom:4px !important; }
+  html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfBasis .bz:not(#z):not(#y):not(#x){ height:30px !important; margin:3px !important; }
+  html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq,#mfGq):not(#z):not(#y){ padding-top:2px !important; }
+  html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq,#mfGq)>button:not(#z):not(#y){ height:38px !important; width:38px !important; }
+  html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm :is(#mfUq #mfUgIn,#mfGq #mfQty):not(#z){ font-size:32px !important; }
+  html.kpad.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfPad:not(#z){ gap:5px !important; padding-top:4px !important; }
+  html.kpad.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfPad button:not(#z):not(#y){ height:32px !important; font-size:19px !important; border-radius:11px !important; }
+  html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-btns:not(#z):not(#y){ padding-top:6px !important; padding-bottom:6px !important; }
+  html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm .mf-btns #mfOk:not(#z):not(#y){ height:44px !important; }
+}
 </style>
 <style id="mhSub">.mh-sub{ display:none; }</style>
 <style id="srB2base">#mealSearch .sr-hb,#mealSearch .sr-tabs{ display:none; }</style>
@@ -4129,7 +4151,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 01/12 · 09 h 40</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 01/12 · 09 h 50</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
