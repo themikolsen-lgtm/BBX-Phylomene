@@ -4129,7 +4129,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 01/12 · 09 h 30</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 01/12 · 09 h 40</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
@@ -5331,7 +5331,7 @@ function fEmo(name,cur){
       if(pref.info) $('mfInfo').className='mf-info ok';
     }
     { let g=num($('mfQty').value); fm.basis='g';
-      if(hasUnit()){ if(!(g>0)) g=fm.serving; if(mode!=='edit') g=fm.serving; $('mfQty').value=r1(g); fm.lastAuto=r1(g); applyBasis('u');   /* Unité : toujours 1 unité (poids connu du produit) par défaut */ } else applyBasis('g'); }
+      if(hasUnit()){ if(!(g>0)) g=fm.serving; if(mode!=='edit'&&!(memQty(pref.name,pref.unit||((pref.liquid||liquidName(pref.name))?'ml':'g'))>0)) g=fm.serving; $('mfQty').value=r1(g); applyBasis('u');   /* Unité : quantité mémorisée pour ce compte, sinon 1 unité */ } else applyBasis('g'); }
     if(mode!=='edit'){ const cp=portGet($('mfName').value); if(cp){   // la portion personnalisée devient l'unité du produit
       const P0=fm.portions||[], lb=(P0[0]&&P0[0].label)||'portion'; fm.portions=[{label:lb,g:cp.g}].concat(P0.filter(x=>x.label!==lb)); fm.fixed=true; syncPortions();
       fm.cust=false; $('mfQty').value=r1(cp.g); applyBasis('u'); } }
