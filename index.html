@@ -3972,6 +3972,8 @@ html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) .mc-ov.mc-sheet .mc-card:not(#z)
 html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch .sr-row:not(#z){ border:0 !important; box-shadow:none !important; background:transparent !important; }
 html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch .sr-row::after, html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch .sr-row::before{ display:none !important; }
 html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch .sr-it:not(#z):not(#y):not(#x){ border-radius:22px !important; }
+/* en-tête des nutriments : le fond coloré se voit, la carte « Aujourd’hui » est en verre comme les autres */
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-fixed:not(#z)::before{ content:'' !important; display:block !important; position:absolute !important; inset:0 0 -18px 0 !important; z-index:-1 !important; pointer-events:none; background:rgba(238,240,248,.22) !important; background-image:none !important; -webkit-backdrop-filter:blur(26px) saturate(185%) !important; backdrop-filter:blur(26px) saturate(185%) !important; -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent) !important; mask-image:linear-gradient(to bottom,#000 80%,transparent) !important; opacity:1 !important; }
 </style>
 
 <style id="mhSub">.mh-sub{ display:none; }</style>
@@ -4199,7 +4201,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 03/12 · 12 h 20</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 03/12 · 12 h 30</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
