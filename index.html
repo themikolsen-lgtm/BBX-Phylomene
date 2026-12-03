@@ -3929,40 +3929,51 @@ html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #mealForm #mfBasis .bz .bz-w{ font-style
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #themeSeg:not(#z){ display:grid !important; grid-template-columns:repeat(4,1fr) !important; grid-auto-flow:column !important; }
 html.mt-beta.mt-b2.mt-b3 body:not(#b3x) #themeSeg button:not(#z){ min-width:0 !important; padding-left:2px !important; padding-right:2px !important; font-size:12.5px !important; white-space:nowrap !important; }
 </style>
-<style id="mSoftCss">/* ===== Thème Soft de Meal : style iOS, cartes qui flottent (ombres douces et diffuses), sous html.mt-soft ===== */
-html.mt-soft{ --ms-bg:#F2F2F7; --ms-card:#FFFFFF; --ms-ink:#111114; --ms-sub:#8A8A93;
-  --ms-sh:0 26px 50px -26px rgba(16,24,40,.26),0 6px 16px -8px rgba(16,24,40,.08);
-  --ms-sh-b:0 12px 24px -10px rgba(16,24,40,.28),0 2px 6px -2px rgba(16,24,40,.08); }
-/* fond iOS */
-html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView, html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) :is(.mc-ov,#mealForm,#mealSearch,#mealCfg,#mealIdeas):not(#z){ background:var(--ms-bg) !important; }
-html.mt-beta.mt-b2.mt-b3.mt-soft:has(#mealView.show), html.mt-beta.mt-b2.mt-b3.mt-soft:has(#mealView.show) body{ background:var(--ms-bg) !important; }
-html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-fixed:not(#z){ background:var(--ms-bg) !important; }
-html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView.b3sc .my-fixed::after{ background:linear-gradient(to bottom,rgba(242,242,247,1),rgba(242,242,247,0)) !important; }
-/* cartes blanches qui flottent : sans contour, coins très arrondis, ombre douce et diffuse */
-html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-dsum:not(#z){ border:0 !important; border-radius:32px !important; box-shadow:var(--ms-sh) !important; }
-html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-card:not(#z){ border:0 !important; border-radius:30px !important; box-shadow:var(--ms-sh) !important; overflow:visible !important; }
-html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-card .my-mh:not(#z){ border-radius:30px !important; }
+<style id="mSoftCss">/* ===== Thème Soft de Meal : « Liquid Glass » façon iOS 26 — verre dépoli flottant, liserés blancs, fond en dégradé coloré. Sous html.mt-soft ===== */
+html.mt-soft{ --lg-glass:rgba(255,255,255,.52); --lg-glass2:rgba(255,255,255,.68); --lg-blur:blur(26px) saturate(185%);
+  --lg-edge:inset 0 0 0 1px rgba(255,255,255,.75), inset 0 1px 0 rgba(255,255,255,.95);
+  --lg-sh:0 24px 48px -22px rgba(40,30,90,.28), 0 6px 16px -10px rgba(40,30,90,.12);
+  --lg-shb:0 12px 26px -12px rgba(40,30,90,.32), 0 2px 6px -2px rgba(40,30,90,.10);
+  --lg-mesh:radial-gradient(60% 45% at 8% 6%, rgba(255,138,190,.55) 0%, rgba(255,138,190,0) 70%), radial-gradient(55% 40% at 95% 12%, rgba(120,170,255,.55) 0%, rgba(120,170,255,0) 70%), radial-gradient(60% 45% at 85% 70%, rgba(170,120,255,.45) 0%, rgba(170,120,255,0) 70%), radial-gradient(60% 50% at 10% 85%, rgba(110,230,190,.50) 0%, rgba(110,230,190,0) 70%), radial-gradient(45% 35% at 50% 45%, rgba(255,214,120,.35) 0%, rgba(255,214,120,0) 70%), #EEF0F8; }
+/* fond : dégradé maillé coloré qui reste fixe */
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView, html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) :is(.mc-ov,#mealForm,#mealSearch,#mealCfg,#mealIdeas):not(#z){ background:var(--lg-mesh) !important; background-attachment:scroll !important; }
+html.mt-beta.mt-b2.mt-b3.mt-soft:has(#mealView.show), html.mt-beta.mt-b2.mt-b3.mt-soft:has(#mealView.show) body{ background:#EEF0F8 !important; }
+/* typo façon SF */
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) :is(#mealView,.mc-ov,#mealForm,#mealSearch,#mealCfg){ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter",system-ui,sans-serif !important; }
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) :is(#mealView,.mc-ov) :is(.mc-t,.mc-head h2,#mlDay,.my-mt b):not(#z){ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif !important; letter-spacing:-.02em !important; }
+/* en-tête fixe : couche de verre qui floute ce qui passe dessous */
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-fixed:not(#z){ background:transparent !important; }
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-fixed::before{ content:''; position:absolute; inset:0 0 -18px 0; z-index:-1; pointer-events:none; background:rgba(238,240,248,.35); -webkit-backdrop-filter:var(--lg-blur); backdrop-filter:var(--lg-blur); -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent); mask-image:linear-gradient(to bottom,#000 78%,transparent); }
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-fixed::after{ display:none !important; }
+/* cartes en verre flottantes */
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView :is(.my-dsum,.my-card):not(#z), html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch .sr-it:not(#z):not(#y), html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealForm :is(.fv-card,.mf-card):not(#z){ background:var(--lg-glass) !important; -webkit-backdrop-filter:var(--lg-blur) !important; backdrop-filter:var(--lg-blur) !important; border:0 !important; box-shadow:var(--lg-edge), var(--lg-sh) !important; }
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-dsum:not(#z){ border-radius:34px !important; }
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-dsum .my-sum:not(#z), html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-dsum .my-day:not(#z){ background:transparent !important; }
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-card:not(#z){ border-radius:32px !important; overflow:hidden !important; }
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-card .my-mh:not(#z){ border-radius:32px 32px 0 0 !important; }
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-card :is(.my-it,.my-row,.my-list,.my-items):not(#z){ background:transparent !important; }
 html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView #mlMeals:not(#z){ gap:18px !important; }
-/* boutons en bulles flottantes */
-html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-hbtn:not(#z){ border:0 !important; box-shadow:var(--ms-sh-b) !important; }
-html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-hbtn.plus:not(#z){ box-shadow:0 12px 24px -10px var(--mc,rgba(16,24,40,.35)),0 2px 6px -2px rgba(16,24,40,.1) !important; }
-html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView :is(.my-pill,.my-dn,.my-water):not(#z){ background:#fff !important; border:0 !important; box-shadow:var(--ms-sh-b) !important; }
-html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-dsum :is(.my-dn,.my-water):not(#z){ box-shadow:0 8px 18px -10px rgba(16,24,40,.3) !important; }
-/* bulle de navigation (Sport) */
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch .sr-it:not(#z):not(#y){ border-radius:26px !important; }
+/* pastilles des valeurs : verre teinté */
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .sx-c:not(#z){ box-shadow:inset 0 0 0 1px rgba(255,255,255,.6) !important; }
+/* boutons ronds : bulles de verre */
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView :is(.my-hbtn:not(.plus),.my-pill,.my-dn,.my-water):not(#z), html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) :is(#mealForm,#mealSearch) .mc-head button:not(#z), html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch .sr-it button:not(#z){ background:var(--lg-glass2) !important; -webkit-backdrop-filter:var(--lg-blur) !important; backdrop-filter:var(--lg-blur) !important; border:0 !important; box-shadow:var(--lg-edge), var(--lg-shb) !important; }
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-hbtn.plus:not(#z){ box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 0 0 1px rgba(255,255,255,.25), 0 12px 24px -10px rgba(40,30,90,.45) !important; }
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch #srQ:not(#z){ background:var(--lg-glass2) !important; -webkit-backdrop-filter:var(--lg-blur) !important; backdrop-filter:var(--lg-blur) !important; border:0 !important; box-shadow:var(--lg-edge), var(--lg-shb) !important; }
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch :is(.sr-tabs,.sr-tab-row,.sr-seg):not(#z){ background:rgba(255,255,255,.35) !important; -webkit-backdrop-filter:var(--lg-blur); backdrop-filter:var(--lg-blur); box-shadow:var(--lg-edge) !important; border:0 !important; }
+/* bulle de navigation (Sport) : pilule de verre flottante */
 html.mt-beta.mt-b2.mt-b3.mt-soft body:has(#mealView.show) .nav-pill:not(#z){ filter:none !important; }
-html.mt-beta.mt-b2.mt-b3.mt-soft body:has(#mealView.show) .nav-pill button:not(.on):not(#z){ background:#fff !important; border:0 !important; box-shadow:0 18px 34px -14px rgba(16,24,40,.35),0 4px 10px -4px rgba(16,24,40,.1) !important; }
-/* fenêtres : feuille iOS avec poignée */
-html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) .mc-ov.mc-sheet .mc-card:not(#z){ border:0 !important; border-radius:34px 34px 0 0 !important; box-shadow:0 -24px 60px -24px rgba(16,24,40,.3) !important; }
-/* fiche produit et autres écrans : cartes flottantes */
-html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealForm .fv-card:not(#z), html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealForm .mf-card:not(#z){ border:0 !important; box-shadow:var(--ms-sh) !important; }
-html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealForm .mc-head button:not(#z), html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch .mc-head button:not(#z){ background:#fff !important; border:0 !important; box-shadow:var(--ms-sh-b) !important; }
-html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta:not(#z):not(#y){ border:0 !important; box-shadow:0 12px 26px -14px rgba(62,60,184,.45) !important; }
-html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealForm .mf-btns #mfOk:not(#z){ box-shadow:0 16px 30px -12px rgba(76,175,80,.6) !important; }
-html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch :is(.sr-it,.sr-row,.sr-card):not(#z){ border:0 !important; }
-/* résultats de recherche en cartes flottantes */
-html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch .sr-it:not(#z):not(#y){ background:#fff !important; border:0 !important; border-radius:24px !important; box-shadow:0 18px 36px -22px rgba(16,24,40,.28),0 3px 10px -6px rgba(16,24,40,.08) !important; margin:0 0 12px !important; padding-left:12px !important; padding-right:12px !important; }
-html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch .sr-it :is(.sr-add,.sr-plus,button):not(#z){ box-shadow:var(--ms-sh-b) !important; border:0 !important; }
-html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch #srQ:not(#z){ background:#fff !important; border:0 !important; box-shadow:var(--ms-sh-b) !important; }
+html.mt-beta.mt-b2.mt-b3.mt-soft body:has(#mealView.show) .nav-pill button:not(.on):not(#z){ background:var(--lg-glass2) !important; -webkit-backdrop-filter:var(--lg-blur) !important; backdrop-filter:var(--lg-blur) !important; border:0 !important; box-shadow:var(--lg-edge), 0 18px 36px -14px rgba(40,30,90,.4) !important; color:#1C1C1E !important; }
+/* fiche produit */
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealForm #mfOcrB3 #mfOcrCta:not(#z):not(#y){ background:rgba(255,255,255,.5) !important; -webkit-backdrop-filter:var(--lg-blur); backdrop-filter:var(--lg-blur); border:0 !important; box-shadow:var(--lg-edge), 0 12px 26px -14px rgba(62,60,184,.45) !important; }
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealForm #mfBasis:not(#z):not(#y){ background:transparent !important; }
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealForm #mfPad button:not(#z):not(#y){ background:rgba(255,255,255,.6) !important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.8), 0 4px 10px -6px rgba(40,30,90,.25) !important; }
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealForm #mfPad:not(#z), html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealForm :is(#mfPrev,.mf-name,#mfUq,#mfGq,#mfUg,#mfMult,.mf-btns,.fv-nut>.fv-h,#mfOcrB3):not(#z){ background:transparent !important; }
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealForm .mf-btns #mfOk:not(#z){ box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 16px 30px -12px rgba(76,175,80,.6) !important; }
+/* feuilles du bas */
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) .mc-ov.mc-sheet .mc-card:not(#z){ background:rgba(255,255,255,.72) !important; -webkit-backdrop-filter:var(--lg-blur) !important; backdrop-filter:var(--lg-blur) !important; border:0 !important; border-radius:36px 36px 0 0 !important; box-shadow:var(--lg-edge), 0 -24px 60px -24px rgba(40,30,90,.3) !important; }
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch .sr-row:not(#z){ border:0 !important; box-shadow:none !important; background:transparent !important; }
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch .sr-row::after, html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch .sr-row::before{ display:none !important; }
 </style>
 
 <style id="mhSub">.mh-sub{ display:none; }</style>
@@ -4190,7 +4201,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 03/12 · 11 h 40</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 03/12 · 12 h 00</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
