@@ -3934,10 +3934,10 @@ html.mt-soft{ --lg-glass:rgba(255,255,255,.52); --lg-glass2:rgba(255,255,255,.68
   --lg-edge:inset 0 0 0 1px rgba(255,255,255,.75), inset 0 1px 0 rgba(255,255,255,.95);
   --lg-sh:0 24px 48px -22px rgba(40,30,90,.28), 0 6px 16px -10px rgba(40,30,90,.12);
   --lg-shb:0 12px 26px -12px rgba(40,30,90,.32), 0 2px 6px -2px rgba(40,30,90,.10);
-  --lg-mesh:radial-gradient(60% 45% at 8% 6%, rgba(255,138,190,.55) 0%, rgba(255,138,190,0) 70%), radial-gradient(55% 40% at 95% 12%, rgba(120,170,255,.55) 0%, rgba(120,170,255,0) 70%), radial-gradient(60% 45% at 85% 70%, rgba(170,120,255,.45) 0%, rgba(170,120,255,0) 70%), radial-gradient(60% 50% at 10% 85%, rgba(110,230,190,.50) 0%, rgba(110,230,190,0) 70%), radial-gradient(45% 35% at 50% 45%, rgba(255,214,120,.35) 0%, rgba(255,214,120,0) 70%), #EEF0F8; }
-/* fond : dégradé maillé coloré qui reste fixe */
+  --lg-mesh:#F9F9FE; }
+/* fond : couleur du thème Normal (#F9F9FE) */
 html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView, html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) :is(.mc-ov,#mealForm,#mealSearch,#mealCfg,#mealIdeas):not(#z){ background:var(--lg-mesh) !important; background-attachment:scroll !important; }
-html.mt-beta.mt-b2.mt-b3.mt-soft:has(#mealView.show), html.mt-beta.mt-b2.mt-b3.mt-soft:has(#mealView.show) body{ background:#EEF0F8 !important; }
+html.mt-beta.mt-b2.mt-b3.mt-soft:has(#mealView.show), html.mt-beta.mt-b2.mt-b3.mt-soft:has(#mealView.show) body{ background:#F9F9FE !important; }
 /* en-tête fixe : couche de verre qui floute ce qui passe dessous */
 html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-fixed:not(#z){ background:transparent !important; }
 html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-fixed::before{ content:''; position:absolute; inset:0 0 -18px 0; z-index:-1; pointer-events:none; background:rgba(238,240,248,.35); -webkit-backdrop-filter:var(--lg-blur); backdrop-filter:var(--lg-blur); -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent); mask-image:linear-gradient(to bottom,#000 78%,transparent); }
@@ -3973,7 +3973,7 @@ html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch .sr-row:not(#z){ bor
 html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch .sr-row::after, html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch .sr-row::before{ display:none !important; }
 html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealSearch .sr-it:not(#z):not(#y):not(#x){ border-radius:22px !important; }
 /* en-tête des nutriments : le fond coloré se voit, la carte « Aujourd’hui » est en verre comme les autres */
-html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-fixed:not(#z)::before{ content:'' !important; display:block !important; position:absolute !important; inset:0 0 -18px 0 !important; z-index:-1 !important; pointer-events:none; background:rgba(238,240,248,.22) !important; background-image:none !important; -webkit-backdrop-filter:blur(26px) saturate(185%) !important; backdrop-filter:blur(26px) saturate(185%) !important; -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent) !important; mask-image:linear-gradient(to bottom,#000 80%,transparent) !important; opacity:1 !important; }
+html.mt-beta.mt-b2.mt-b3.mt-soft body:not(#b3x) #mealView .my-fixed:not(#z)::before{ content:'' !important; display:block !important; position:absolute !important; inset:0 0 -18px 0 !important; z-index:-1 !important; pointer-events:none; background:rgba(249,249,254,.5) !important; background-image:none !important; -webkit-backdrop-filter:blur(26px) saturate(185%) !important; backdrop-filter:blur(26px) saturate(185%) !important; -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent) !important; mask-image:linear-gradient(to bottom,#000 80%,transparent) !important; opacity:1 !important; }
 </style>
 
 <style id="mhSub">.mh-sub{ display:none; }</style>
@@ -4201,7 +4201,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 03/12 · 12 h 30</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 03/12 · 12 h 40</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
