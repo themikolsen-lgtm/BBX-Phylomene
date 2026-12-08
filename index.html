@@ -4192,7 +4192,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 08/12 · 21 h 15</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 08/12 · 21 h 20</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
@@ -7052,7 +7052,9 @@ function BBXClear(){   // vide seulement le cache de l'app : les données et les
 .xm-gift{ position:absolute; right:74px; bottom:24px; width:58px; height:32px; z-index:1; border-radius:4px; background:linear-gradient(90deg,transparent 45%,#F6C343 45% 55%,transparent 55%),linear-gradient(180deg,#E53935,#C62828); box-shadow:0 3px 6px rgba(120,20,20,.25), inset 0 -3px 0 rgba(0,0,0,.08); }
 .xm-gift::before{ content:''; position:absolute; left:-3px; right:-3px; top:-8px; height:9px; border-radius:3px; background:linear-gradient(90deg,transparent 45%,#F6C343 45% 55%,transparent 55%),linear-gradient(180deg,#EF5350,#D32F2F); box-shadow:0 2px 3px rgba(0,0,0,.15); }
 .xm-gift::after{ content:''; position:absolute; left:50%; top:-21px; width:28px; height:16px; transform:translateX(-50%); background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 22'%3E%3Cpath d='M20 18 C12 4 2 2 3 10 C4 17 14 18 20 18 Z' fill='%23F6C343' stroke='%23D9A21E' stroke-width='1.2'/%3E%3Cpath d='M20 18 C28 4 38 2 37 10 C36 17 26 18 20 18 Z' fill='%23F6C343' stroke='%23D9A21E' stroke-width='1.2'/%3E%3Ccircle cx='20' cy='17' r='3.4' fill='%23E9B12F'/%3E%3C/svg%3E") center/contain no-repeat; }
-.xm-gift b{ position:absolute; left:50%; top:56%; transform:translate(-50%,-50%) rotate(-4deg); background:#FFF8E9; color:#B71C1C; font:800 8px/1 'Nunito','Quicksand',system-ui,sans-serif; letter-spacing:.2px; padding:2.5px 4px 2px; border-radius:3px; box-shadow:0 1px 2px rgba(0,0,0,.2); white-space:nowrap; }
+.xm-gift b{ position:absolute; left:52%; top:58%; transform:translate(-50%,-50%) rotate(-7deg); background:linear-gradient(180deg,#FFF5F8,#FFE1EA); color:#E0457B; font:800 8px/1 'Nunito','Quicksand',system-ui,sans-serif; letter-spacing:.2px; padding:3px 5px 2.5px 9px; border-radius:7px 9px 9px 7px; border:1px solid #F8B9CC; box-shadow:0 1.5px 3px rgba(200,60,110,.25); white-space:nowrap; }
+.xm-gift b::before{ content:''; position:absolute; left:3px; top:50%; width:3px; height:3px; margin-top:-1.5px; border-radius:50%; background:#fff; box-shadow:0 0 0 .8px #F3A3BC; }
+.xm-gift b::after{ content:'\2665\FE0E'; position:absolute; right:-5px; top:-6px; font-size:8px; color:#FF5C8F; transform:rotate(14deg); text-shadow:0 1px 1px rgba(255,255,255,.9); }
 
 html.xmas #mealView{ overflow-x:hidden; }
 html.xmas, html.xmas body{ overflow-x:hidden; overscroll-behavior:none; }
