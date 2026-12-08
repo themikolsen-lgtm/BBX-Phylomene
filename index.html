@@ -4115,7 +4115,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
   <div class="cf-sec" id="xmasBox" style="--c:#F4A6A6"><div class="cf-h"><i>🎄</i>Noël</div>
     <div class="cm-box"><div class="cm-t">Mode Noël</div>
       <div class="cm-seg" id="xmasSeg" role="group" aria-label="Mode Noël"><button data-u="0" onclick="BBXXmas.set(0)">Non</button><button data-u="1" onclick="BBXXmas.set(1)">Oui</button></div>
-      <div class="cm-d">Neige qui tombe, neige sur les cartes et guirlande dans Meal, jusqu’au 4 janvier.</div></div>
+      <div class="cm-d">Bonnet sur le logo, branche de sapin, flocons, sol enneigé et petit sapin dans Meal, jusqu’au 4 janvier.</div></div>
   </div>
   <div class="cf-sec" style="--c:#A9B0F5"><div class="cf-h"><i>🔢</i>Fiche produit</div>
     <div class="cm-box"><div class="cm-t">Clavier intégré</div>
@@ -4192,7 +4192,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 08/12 · 16 h 00</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 08/12 · 16 h 15</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
@@ -7050,35 +7050,30 @@ function BBXClear(){   // vide seulement le cache de l'app : les données et les
 </script>
 <style id="xmasCss">/* ===== Mode Noël (Meal uniquement, du 8 décembre au 4 janvier) ===== */
 #xmasSnow{ position:fixed; inset:0; z-index:9000; pointer-events:none; overflow:hidden; }
-#xmasSnow i{ position:absolute; top:-24px; color:#A9C9EC; font-style:normal; line-height:1; opacity:.85; text-shadow:0 0 3px rgba(120,160,210,.5); animation:xmFall linear infinite; will-change:transform; }
-@keyframes xmFall{ 0%{ transform:translate3d(0,-30px,0) rotate(0deg); } 50%{ transform:translate3d(var(--dx,18px),50vh,0) rotate(180deg); } 100%{ transform:translate3d(0,105vh,0) rotate(360deg); } }
-/* neige posée sur le haut des cartes */
-.xm-cap{ position:absolute; left:14px; right:14px; top:-10px; height:17px; z-index:3; pointer-events:none; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18'%3E%3Cpath fill='%23fff' d='M0 18 L0 12 C3 7 9 5 14 9 C18 3 30 1 36 7 C40 3 49 3 53 9 C58 2 72 0 79 7 C84 3 93 4 96 10 C101 4 112 4 116 9 C118 9 120 10 120 12 L120 18 Z'/%3E%3C/svg%3E") left bottom/110px 17px repeat-x; filter:drop-shadow(0 1.5px 1px rgba(110,140,190,.45)) drop-shadow(0 0 1px rgba(110,140,190,.45)); }
-.my-card>.xm-cap{ top:-3px; left:18px; right:18px; }
-/* guirlande lumineuse sous l'en-tête Meal */
-html.xmas #mealView .my-fixed .xm-garland, html.xmas .xm-garland{ position:absolute; left:0; right:0; height:14px; pointer-events:none; z-index:4; }
-.xm-garland{ display:flex; justify-content:space-around; align-items:flex-start; }
-.xm-garland b{ width:8px; height:11px; border-radius:50% 50% 45% 45%; display:block; box-shadow:0 0 8px currentColor; background:currentColor; animation:xmBlink 1.8s ease-in-out infinite; }
-.xm-garland b:nth-child(4n+1){ color:#E53935; } .xm-garland b:nth-child(4n+2){ color:#FDD835; animation-delay:.45s; } .xm-garland b:nth-child(4n+3){ color:#43A047; animation-delay:.9s; } .xm-garland b:nth-child(4n){ color:#1E88E5; animation-delay:1.35s; }
-.xm-garland::before{ content:''; position:absolute; left:0; right:0; top:-6px; height:12px; border-bottom:1.5px solid rgba(60,70,60,.45); border-radius:0 0 50% 50%/0 0 100% 100%; }
-@keyframes xmBlink{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
-/* bonnet sur la feuille / le logo */
-@media (prefers-reduced-motion:reduce){ #xmasSnow{ display:none; } .xm-garland b{ animation:none; } }
-
-html.xmas #mlDay::before{ filter:none !important; }
-.my-dsum>.xm-cap{ top:-2px; left:24px; right:24px; }
-.xm-cap{ -webkit-mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent); mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent); }
-
-html:not(.xmas) #xmasSnow, html:not(.xmas) .xm-cap, html:not(.xmas) .xm-garland{ display:none !important; }
+#xmasSnow i{ position:absolute; top:-24px; color:#CDD2DC; font-style:normal; line-height:1; animation:xmFall linear infinite; will-change:transform; }
+@keyframes xmFall{ 0%{ transform:translate3d(0,-30px,0) rotate(0deg); } 50%{ transform:translate3d(var(--dx,18px),50vh,0) rotate(160deg); } 100%{ transform:translate3d(0,105vh,0) rotate(320deg); } }
+/* bonnet sur le logo */
+html.xmas #mealView .xm-hat{ position:absolute; left:-10px; top:-14px; width:34px; height:28px; transform:rotate(-22deg); background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 52'%3E%3Cpath d='M8 40 C10 22 22 8 40 6 C50 5 58 12 60 22 C55 17 49 16 46 20 C44 26 46 34 50 40 Z' fill='%23E53935'/%3E%3Cpath d='M40 6 C50 5 58 12 60 22 C55 17 49 16 46 20 C45 14 43 9 40 6 Z' fill='%23C62828'/%3E%3Crect x='3' y='37' width='52' height='12' rx='6' fill='%23fff'/%3E%3Crect x='3' y='37' width='52' height='12' rx='6' fill='none' stroke='%23E5E7EB' stroke-width='1'/%3E%3Ccircle cx='58' cy='25' r='6' fill='%23fff' stroke='%23E5E7EB' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat; pointer-events:none; z-index:3; filter:drop-shadow(0 2px 2px rgba(0,0,0,.12)); }
+/* branche de sapin en haut à droite */
+html.xmas #mealView .xm-branch{ position:absolute; right:-30px; top:-14px; width:84px; height:68px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 110'%3E%3Cg stroke='%232E7D32' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M140 6 C110 20 85 40 60 72' stroke='%235D4037' stroke-width='3.2'/%3E%3Cpath d='M128 13 l-14 -6'/%3E%3Cpath d='M128 13 l-6 12'/%3E%3Cpath d='M118 20 l-14 -6'/%3E%3Cpath d='M118 20 l-6 12'/%3E%3Cpath d='M108 27 l-14 -6'/%3E%3Cpath d='M108 27 l-6 12'/%3E%3Cpath d='M98 35 l-14 -6'/%3E%3Cpath d='M98 35 l-6 12'/%3E%3Cpath d='M89 43 l-14 -6'/%3E%3Cpath d='M89 43 l-6 12'/%3E%3Cpath d='M80 51 l-14 -6'/%3E%3Cpath d='M80 51 l-6 12'/%3E%3Cpath d='M71 60 l-14 -6'/%3E%3Cpath d='M71 60 l-6 12'/%3E%3Cpath d='M63 69 l-14 -6'/%3E%3Cpath d='M63 69 l-6 12'/%3E%3Cpath d='M124 15 l-18 -2' stroke='%23388E3C'/%3E%3Cpath d='M124 15 l-2 16' stroke='%2343A047'/%3E%3Cpath d='M112 24 l-18 -2' stroke='%23388E3C'/%3E%3Cpath d='M112 24 l-2 16' stroke='%2343A047'/%3E%3Cpath d='M101 32 l-18 -2' stroke='%23388E3C'/%3E%3Cpath d='M101 32 l-2 16' stroke='%2343A047'/%3E%3Cpath d='M92 40 l-18 -2' stroke='%23388E3C'/%3E%3Cpath d='M92 40 l-2 16' stroke='%2343A047'/%3E%3Cpath d='M83 48 l-18 -2' stroke='%23388E3C'/%3E%3Cpath d='M83 48 l-2 16' stroke='%2343A047'/%3E%3Cpath d='M74 57 l-18 -2' stroke='%23388E3C'/%3E%3Cpath d='M74 57 l-2 16' stroke='%2343A047'/%3E%3Cpath d='M66 66 l-18 -2' stroke='%23388E3C'/%3E%3Cpath d='M66 66 l-2 16' stroke='%2343A047'/%3E%3Cpath d='M135 4 l8 14' /%3E%3Cpath d='M126 9 l10 14'/%3E%3C/g%3E%3Ccircle cx='104' cy='38' r='4.2' fill='%23D32F2F'/%3E%3Ccircle cx='111' cy='34' r='3.6' fill='%23E53935'/%3E%3Ccircle cx='107' cy='44' r='3.4' fill='%23C62828'/%3E%3Ccircle cx='78' cy='60' r='3.6' fill='%23E53935'/%3E%3Ccircle cx='84' cy='56' r='3' fill='%23D32F2F'/%3E%3C/svg%3E") center/contain no-repeat; pointer-events:none; z-index:0; opacity:.95; }
+/* sol enneigé + petit sapin en bas */
+html.xmas #mealView .xm-ground{ position:fixed; left:0; right:0; bottom:0; height:84px; pointer-events:none; z-index:0; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 70' preserveAspectRatio='none'%3E%3Cpath d='M0 34 C60 18 120 44 190 30 C260 16 320 40 400 26 L400 70 L0 70 Z' fill='%23FFFFFF'/%3E%3Cpath d='M0 34 C60 18 120 44 190 30 C260 16 320 40 400 26' fill='none' stroke='%23E6E9F0' stroke-width='2'/%3E%3C/svg%3E") center bottom/100% 64px no-repeat; }
+html.xmas #mealView .xm-tree{ position:absolute; right:24px; bottom:22px; width:76px; height:96px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 100'%3E%3Cpath d='M40 12 L66 52 H54 L72 80 H8 L26 52 H14 Z' fill='%237FB98A'/%3E%3Cpath d='M40 12 L66 52 H54 L72 80 H40 Z' fill='%236AA876'/%3E%3Crect x='34' y='80' width='12' height='10' rx='2' fill='%23A1887F'/%3E%3Ccircle cx='30' cy='62' r='3' fill='%23E57373'/%3E%3Ccircle cx='50' cy='44' r='3' fill='%23E57373'/%3E%3Ccircle cx='54' cy='70' r='2.6' fill='%23FFD54F'/%3E%3Ccircle cx='36' cy='40' r='2.4' fill='%23FFD54F'/%3E%3Cpath d='M40 2 l3.2 6.6 7.2 .9 -5.3 5 1.4 7.1 -6.5-3.5 -6.5 3.5 1.4-7.1 -5.3-5 7.2-.9 Z' fill='%23FFD54F'/%3E%3C/svg%3E") center/contain no-repeat; opacity:.9; }
+html.xmas #mealView #mlMeals{ position:relative; z-index:1; }
+html:not(.xmas) #xmasSnow, html:not(.xmas) .xm-hat, html:not(.xmas) .xm-branch, html:not(.xmas) .xm-ground{ display:none !important; }
 body:not(:has(#mealView.show)) #xmasSnow{ display:none !important; }
+@media (prefers-reduced-motion:reduce){ #xmasSnow i{ animation:none; top:auto; } }
+html.xmas #mealView .my-brand{ position:relative !important; }
+html.xmas #mealView .my-head{ position:relative !important; }
+html.xmas body:not(#b3x) #mealView .my-head .my-hr:not(#z){ position:relative; z-index:1; margin-right:38px !important; }
 </style>
 <script id="xmasJs">/* Mode Noël — Meal uniquement, actif du 8 décembre au 4 janvier, désactivable dans les Réglages */
 window.BBXXmas=(function(){ var K='phy-xmas', box=null, tm=null;
   function season(){ var d=new Date(), m=d.getMonth()+1, j=d.getDate(); return (m===12&&j>=8)||(m===1&&j<=4); }
   function pref(){ try{ return localStorage.getItem(K)!=='0'; }catch(e){ return true; } }
-  function caps(){ document.querySelectorAll('#mealView .my-dsum, #mealView .my-card').forEach(function(e){ if(!e.querySelector(':scope>.xm-cap')){ var s=document.createElement('span'); s.className='xm-cap'; e.appendChild(s); } }); var fx=document.querySelector('#mealView .my-fixed'); if(fx&&!fx.querySelector('.xm-garland')){ var g=document.createElement('div'); g.className='xm-garland'; g.style.top='2px'; for(var j=0;j<14;j++) g.appendChild(document.createElement('b')); fx.appendChild(g); } }
-  function on(){ document.documentElement.classList.add('xmas'); if(!box){ box=document.createElement('div'); box.id='xmasSnow'; box.setAttribute('aria-hidden','true'); var ch=['❄','❅','❆','•']; for(var i=0;i<22;i++){ var f=document.createElement('i'); f.textContent=ch[i%4]; var sz=(i%4===3)?6+Math.random()*4:9+Math.random()*9; f.style.fontSize=sz+'px'; f.style.left=(Math.random()*100)+'%'; f.style.opacity=(.45+Math.random()*.45).toFixed(2); f.style.animationDuration=(9+Math.random()*10).toFixed(1)+'s'; f.style.animationDelay=(-Math.random()*18).toFixed(1)+'s'; f.style.setProperty('--dx',(Math.random()*50-25).toFixed(0)+'px'); box.appendChild(f); } document.body.appendChild(box); } caps(); if(!tm) tm=setInterval(caps,1200); }
-  function off(){ document.documentElement.classList.remove('xmas'); if(box){ box.remove(); box=null; } if(tm){ clearInterval(tm); tm=null; } document.querySelectorAll('.xm-cap,.xm-garland').forEach(function(e){ e.remove(); }); }
+  function decor(){ var mv=document.getElementById('mealView'); if(!mv) return; var br=mv.querySelector('.my-brand'); if(br&&!br.querySelector('.xm-hat')){ var h=document.createElement('span'); h.className='xm-hat'; br.appendChild(h); } var hd=mv.querySelector('.my-head'); if(hd&&!hd.querySelector('.xm-branch')){ var b=document.createElement('span'); b.className='xm-branch'; hd.appendChild(b); } if(!mv.querySelector(':scope>.xm-ground')){ var g=document.createElement('div'); g.className='xm-ground'; var t=document.createElement('span'); t.className='xm-tree'; g.appendChild(t); mv.appendChild(g); } }
+  function on(){ document.documentElement.classList.add('xmas'); if(!box){ box=document.createElement('div'); box.id='xmasSnow'; box.setAttribute('aria-hidden','true'); var ch=['❄','✻','❅','•','✳','•']; for(var i=0;i<20;i++){ var f=document.createElement('i'); f.textContent=ch[i%6]; var sz=(ch[i%6]==='•')?5+Math.random()*3:12+Math.random()*12; f.style.fontSize=sz+'px'; f.style.left=(Math.random()*100)+'%'; f.style.opacity=(.55+Math.random()*.4).toFixed(2); f.style.animationDuration=(14+Math.random()*12).toFixed(1)+'s'; f.style.animationDelay=(-Math.random()*18).toFixed(1)+'s'; f.style.setProperty('--dx',(Math.random()*50-25).toFixed(0)+'px'); box.appendChild(f); } document.body.appendChild(box); } decor(); if(!tm) tm=setInterval(decor,1200); }
+  function off(){ document.documentElement.classList.remove('xmas'); if(box){ box.remove(); box=null; } if(tm){ clearInterval(tm); tm=null; } document.querySelectorAll('.xm-hat,.xm-branch,.xm-ground').forEach(function(e){ e.remove(); }); }
   function apply(){ if(season()&&pref()) on(); else off(); seg(); }
   function seg(){ var w=document.getElementById('xmasBox'); if(w) w.style.display=season()?'':'none'; var v=pref()?'1':'0'; document.querySelectorAll('#xmasSeg [data-u]').forEach(function(b){ var o=b.dataset.u===v; b.classList.toggle('on',o); b.setAttribute('aria-pressed',o); }); }
   function set(v){ try{ localStorage.setItem(K,v?'1':'0'); }catch(e){} apply(); }
