@@ -4107,7 +4107,18 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
 <div id="mealCfg" class="mc-ov" aria-label="Réglages Meal">
   <div class="mc-head"><b>Réglages Meal</b><button class="mc-x" onclick="BBXMeal.closeCfg()" aria-label="Fermer">✕</button></div>
     
-  <div class="cf-sec" style="--c:#B79CFF"><div class="cf-h"><i>🎨</i>Thème</div>
+    <div class="cf-sec" id="goalBox" style="--c:#8FD19E"><div class="cf-h"><i>🎯</i>Objectifs</div>
+    <div class="cm-box"><div class="cm-t">Mes objectifs du jour</div>
+      <div class="gl-grid">
+        <label class="gl-f k"><span>Calories</span><div><input id="glKg" type="number" inputmode="numeric" min="800" max="8000" step="10" oninput="BBXMeal.goalInfo()" onchange="BBXMeal.goalSet('kg',this.value)"><em>kcal</em></div></label>
+        <label class="gl-f p"><span>Protéines</span><div><input id="glPg" type="number" inputmode="numeric" min="0" max="600" oninput="BBXMeal.goalInfo()" onchange="BBXMeal.goalSet('pg',this.value)"><em>g</em></div></label>
+        <label class="gl-f c"><span>Glucides</span><div><input id="glCg" type="number" inputmode="numeric" min="0" max="1200" oninput="BBXMeal.goalInfo()" onchange="BBXMeal.goalSet('cg',this.value)"><em>g</em></div></label>
+        <label class="gl-f f"><span>Lipides</span><div><input id="glFg" type="number" inputmode="numeric" min="0" max="400" oninput="BBXMeal.goalInfo()" onchange="BBXMeal.goalSet('fg',this.value)"><em>g</em></div></label>
+      </div>
+      <div class="gl-info" id="glInfo"></div>
+      <div class="cm-d">Règle toi-même tes objectifs pour coller à ton but. Ils sont utilisés partout dans Meal (accueil, Suivi). Le coach peut encore ajuster les calories si tu as défini un objectif de poids.</div></div>
+  </div>
+<div class="cf-sec" style="--c:#B79CFF"><div class="cf-h"><i>🎨</i>Thème</div>
     <div class="cm-box"><div class="cm-t">Apparence de Meal</div>
       <div class="cm-seg" id="themeSeg" role="group" aria-label="Thème"><button data-u="normal" onclick="BBXMeal.setTheme('normal')">Classique</button><button data-u="beta" onclick="BBXMeal.setTheme('beta')">Bêta</button><button data-u="beta3" onclick="BBXMeal.setTheme('beta3')">Normal</button><button data-u="soft" onclick="BBXMeal.setTheme('soft')">Soft</button></div>
       <div class="cm-d" id="themeD"></div></div>
@@ -4192,7 +4203,7 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="bkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 08/12 · 21 h 30</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 10/12 · 20 h 15</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
@@ -6495,6 +6506,17 @@ function fEmo(name,cur){
     saveWT(); $('mealPlan').classList.remove('show'); if($('mealHist').classList.contains('show')) renderHist();
   }
   function syncGoalInputs(){ $('mlKg').value=S.kg; $('mlPg').value=S.pg; $('mlFg').value=S.fg; $('mlCg').value=S.cg; calc(); save(); }
+  function goalFill(){ const B=document.getElementById('goalBox'); if(!B) return; const set=(id,v)=>{ const e=$(id); if(e&&document.activeElement!==e) e.value=v; }; set('glKg',S.kg); set('glPg',S.pg); set('glCg',S.cg); set('glFg',S.fg); goalInfo(); }
+  function goalInfo(){ const el=$('glInfo'); if(!el) return; const gv=(id,d)=>{ const x=parseFloat(String(($(id)||{}).value||'').replace(',','.')); return isFinite(x)?x:d; }; const K=Math.round(gv('glKg',S.kg)), m=Math.round(4*gv('glPg',S.pg)+4*gv('glCg',S.cg)+9*gv('glFg',S.fg)), d=m-K;
+    let cl, h; if(Math.abs(d)<=60){ cl='gl-info'; h='Tes macros font <b>'+m+' kcal</b> : c’est cohérent avec ton objectif.'; }
+    else { cl='gl-info warn'; h='Tes macros font <b>'+m+' kcal</b>, soit '+(d>0?'+':'−')+Math.abs(d)+' kcal par rapport à ton objectif de '+K+' kcal.<br><button type="button" onclick="BBXMeal.goalFit()">Ajuster les glucides pour tomber juste</button>'; }
+    if(el.className!==cl) el.className=cl; if(el.innerHTML!==h) el.innerHTML=h; }
+  function goalSet(k,v){ let n=Math.round(parseFloat(String(v).replace(',','.'))); const lim={kg:[800,8000],pg:[0,600],cg:[0,1200],fg:[0,400]}[k]; if(!lim) return;
+    if(!isFinite(n)){ goalFill(); return; } n=Math.max(lim[0],Math.min(lim[1],n));
+    if(k==='kg'&&n!==S.kg){ try{ logCal(S.kg,n,'Objectif réglé à la main'); if(WT.plan){ WT.plan.lastAdj=dkey(new Date()); } saveWT(); }catch(e){} }
+    S[k]=n; syncGoalInputs(); goalFill(); }
+  function goalFit(){ [['glKg','kg'],['glPg','pg'],['glFg','fg']].forEach(a=>{ const e=$(a[0]); if(e) goalSet(a[1],e.value); }); fitCarb(); syncGoalInputs(); goalFill(); }
+
   function logCal(from,to,why){ if(from===to) return; WT.cal.log.unshift({d:dkey(new Date()),from:from,to:to,why:why}); WT.cal.log.length=Math.min(WT.cal.log.length,20); }
   // --- coach : compare le rythme réel au plan et corrige les calories ---
   function analyse(){
@@ -6793,7 +6815,7 @@ function fEmo(name,cur){
     setUsdaKey:v=>{ try{ v=String(v||'').trim(); if(v) localStorage.setItem(USDAKEY,v); else localStorage.removeItem(USDAKEY); }catch(e){} },
     fab:fabOpen, fabClose:fabClose, fabSel:fabSel, fabGo:fabGo,
     setMode:v=>{ MODE=(v==='auto'||v==='fab')?v:'chk'; AUTO=MODE!=='chk'; FABM=MODE==='fab'; try{ localStorage.setItem('phy-cmode',MODE); }catch(e){} applyMode(); calc(); renderCfg(); },
-    openCfg:()=>{ renderCfg(); $('mealCfg').classList.add('show'); }, closeCfg:()=>$('mealCfg').classList.remove('show'),
+    openCfg:()=>{ renderCfg(); goalFill(); $('mealCfg').classList.add('show'); }, goalSet:goalSet, goalFit:goalFit, goalInfo:goalInfo, closeCfg:()=>$('mealCfg').classList.remove('show'),
     ideaWant:ideaWant, ideaTaste:ideaTaste, add:m=>openForm('add',m), edit:(m,i)=>openForm('edit',m,i), del:delItem, move:moveItem, resetDef:resetDef,
     saveForm:saveForm, basis:setBasis, unitSave:unitSave, unitStep:unitStep, gramIn:gramIn, uqty:uqty, uset:uset, uset:uset, fixKcal:fixKcal, closeForm:()=>$('mealForm').classList.remove('show'),
     ideas:openIdeas, closeIdeas:()=>$('mealIdeas').classList.remove('show'), ideaPick:ideaPick,
@@ -7048,6 +7070,22 @@ function BBXClear(){   // vide seulement le cache de l'app : les données et les
   document.addEventListener('change',function(e){ if(e.target&&e.target.matches&&e.target.matches('.my-ck input')) buzz(e.target.checked?12:6); },true);
 })();
 </script>
+<style id="goalCss">
+#goalBox .gl-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0 6px; }
+#goalBox .gl-f{ display:flex; flex-direction:column; gap:4px; padding:8px 10px; border-radius:14px; background:var(--gl-bg,#F3F6FB); }
+#goalBox .gl-f span{ font-family:inherit; font-size:11px; font-weight:800; line-height:1; letter-spacing:.3px; text-transform:uppercase; color:var(--gl-c,#555); }
+#goalBox .gl-f div{ display:flex; align-items:baseline; gap:4px; }
+#goalBox .gl-f input{ width:100%; min-width:0; height:auto !important; border:0 !important; background:transparent !important; box-shadow:none !important; font-family:inherit; font-size:21px !important; font-weight:800 !important; line-height:1.1; color:#1C1C1E; padding:0 !important; margin:0; border-radius:0; outline:none; -moz-appearance:textfield; }
+#goalBox .gl-f input::-webkit-outer-spin-button,#goalBox .gl-f input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+#goalBox .gl-f em{ font-style:normal; font-weight:700; font-size:12px; color:#8A8A92; }
+#goalBox .gl-f:focus-within{ box-shadow:0 0 0 2px var(--gl-c,#888); }
+#goalBox .gl-f.k{ --gl-bg:#EAF8EE; --gl-c:#2E9B4E; } #goalBox .gl-f.p{ --gl-bg:#FFF4E2; --gl-c:#C27B12; }
+#goalBox .gl-f.c{ --gl-bg:#FDEBEE; --gl-c:#C8414F; } #goalBox .gl-f.f{ --gl-bg:#E8F6FB; --gl-c:#2A8DB0; }
+#goalBox .gl-info{ font-size:12.5px; line-height:1.35; color:#55575E; margin:2px 0 4px; }
+#goalBox .gl-info b{ color:#1C1C1E; }
+#goalBox .gl-info.warn{ color:#B4561B; }
+#goalBox .gl-info button{ margin-top:6px; border:0; border-radius:999px; padding:7px 12px; font-family:inherit; font-size:12.5px; font-weight:700; line-height:1; background:#1C1C1E; color:#fff; cursor:pointer; }
+</style>
 <style id="xmasCss">
 .xm-gift{ position:absolute; right:70px; bottom:16px; width:68px; height:56px; z-index:1; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 58'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23EF4444'/%3E%3Cstop offset='1' stop-color='%23C81E1E'/%3E%3C/linearGradient%3E%3ClinearGradient id='s' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23A51616'/%3E%3Cstop offset='1' stop-color='%238E1212'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23FFD866'/%3E%3Cstop offset='1' stop-color='%23E9A91F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='36' cy='55' rx='31' ry='3' fill='%237A8BA8' opacity='.18'/%3E%3Cpath d='M4 24 H48 V54 H4 Z' fill='url(%23f)'/%3E%3Cpath d='M48 24 L64 16 V46 L48 54 Z' fill='url(%23s)'/%3E%3Cpath d='M1 18 L18 10 H67 L50 18 Z' fill='%23F87171'/%3E%3Cpath d='M1 18 H50 V26 H1 Z' fill='%23E53935'/%3E%3Cpath d='M50 18 L67 10 V18 L50 26 Z' fill='%23B71C1C'/%3E%3Cpath d='M1 26 H50 V27.5 H1 Z' fill='%23000' opacity='.12'/%3E%3Cpath d='M22 18 H29 V54 H22 Z' fill='url(%23g)'/%3E%3Cpath d='M55 15.5 L60 13 V48 L55 50.5 Z' fill='%23C98E12'/%3E%3Cpath d='M22 18 L39 10 H46 L29 18 Z' fill='%23FFE08A'/%3E%3Cpath d='M9 14 H59 L55 16 H5 Z' fill='%23FFE08A'/%3E%3Cpath d='M34 13 C25 2 16 4 19 11 C21 15 29 14 34 13 Z' fill='url(%23g)' stroke='%23C98E12' stroke-width='1'/%3E%3Cpath d='M34 13 C43 2 52 4 49 11 C47 15 39 14 34 13 Z' fill='url(%23g)' stroke='%23C98E12' stroke-width='1'/%3E%3Cpath d='M33 13 L29 21 M35 13 L40 20' stroke='%23E9A91F' stroke-width='2.4' stroke-linecap='round'/%3E%3Cellipse cx='34' cy='13' rx='3.4' ry='2.8' fill='%23E9A91F'/%3E%3Cpath d='M5 30 H8 V50 H5 Z' fill='%23fff' opacity='.12'/%3E%3C/svg%3E") center/contain no-repeat; filter:drop-shadow(0 2px 3px rgba(120,20,20,.18)); }
 .xm-gift b{ position:absolute; left:5px; top:38px; transform:rotate(-13deg); transform-origin:left center; background:linear-gradient(180deg,#FFF5F8,#FFE1EA); color:#E0457B; font:800 6px/1 'Nunito','Quicksand',system-ui,sans-serif; letter-spacing:.15px; padding:2px 3.5px 1.8px 6px; border-radius:5px 6px 6px 5px; border:.8px solid #F8B9CC; box-shadow:0 1px 2px rgba(200,60,110,.25); white-space:nowrap; }
